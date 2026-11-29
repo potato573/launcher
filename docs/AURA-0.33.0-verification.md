@@ -11,6 +11,8 @@
 | Design-token foundation documented | yes (`DesignTokens.kt`, `docs/AURA-design-token-plan.md`) | DesignTokensTest | **not run** |
 | README and changelog describe the behaviour | yes | n/a | n/a |
 
+**CI log (first run):** `compileDebugKotlin` and `compileDebugUnitTestKotlin` succeeded, so the new code and tests compile. `testDebugUnitTest` stopped before running any test because Maven Central answered HTTP 429 while downloading a Robolectric dependency; the CI now retries downloads that fail this way (`.github/gradle-retry.sh`). Lint and the APK builds had not run yet.
+
 "Not run" means no Gradle, build, lint or test was executed for these changes; they were checked by reading the code only. Nothing here may be called passing until the commands in section 2 succeed.
 
 ## 2. Commands

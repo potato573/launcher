@@ -21,14 +21,14 @@ jobs:
 
       - name: Unit and Robolectric tests
         run: |
-          chmod +x gradlew
-          ./gradlew testDebugUnitTest --stacktrace
+          chmod +x gradlew .github/gradle-retry.sh
+          .github/gradle-retry.sh testDebugUnitTest --stacktrace
 
       - name: Lint
-        run: ./gradlew lintDebug
+        run: .github/gradle-retry.sh lintDebug
 
       - name: Build debug and release APKs
-        run: ./gradlew assembleDebug assembleRelease --stacktrace
+        run: .github/gradle-retry.sh assembleDebug assembleRelease --stacktrace
 
       - uses: actions/upload-artifact@v4
         if: always()

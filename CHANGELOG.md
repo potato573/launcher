@@ -16,6 +16,9 @@
 - Ready-made themes: the look (light mode, accent) is separate from the compact setup (4 × 6 portrait grid, smallest clock and icons) and from filling the home. The theme screen has a switch for each and the confirmation names what will change. Defaults keep the previous behaviour.
 - Repeated colour literals (ink on wallpaper, danger red, default accent, picker gradient) replaced by `DesignTokens` with identical values; no visual change intended.
 
+### CI
+- Gradle steps retry only when a dependency download fails (rate limit, timeout); a compile error or failing test fails at once.
+
 ### Added
 - Tests: backup v1/v2 codec, restore planning (missing apps, stale widgets, per-orientation reflow), bounded file reading, design tokens, theme setup in portrait and landscape.
 - `docs/AURA-design-token-plan.md`, `docs/AURA-0.33.0-verification.md`, backup/token/theme rules in `RULES.md`.
