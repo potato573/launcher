@@ -1,34 +1,543 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings">Pengaturan launcher</string>
-    <string name="search_hint">Cari aplikasi</string>
-    <string name="home_empty_hint">Geser ke atas untuk semua aplikasi.\nTekan lama aplikasi untuk menaruhnya di sini.</string>
-    <string name="add_to_home">Tambah ke home</string>
-    <string name="add_to_dock">Tambah ke dock</string>
-    <string name="move_to_home">Pindah ke home</string>
-    <string name="move_to_dock">Pindah ke dock</string>
-    <string name="remove">Hapus</string>
-    <string name="app_info">Info aplikasi</string>
-    <string name="uninstall">Copot</string>
-    <string name="wallpaper">Ganti wallpaper</string>
-    <string name="already_added">Sudah ada</string>
-    <string name="dock_full">Dock penuh (maks %d)</string>
-    <string name="cannot_open">Aplikasi tidak bisa dibuka</string>
-    <string name="no_results">Aplikasi tidak ditemukan</string>
+    <string name="settings_title">Pengaturan AURA</string>
+
+    <string name="search_hint">Cari aplikasi atau di web</string>
+    <string name="search_google">Cari “%1$s” di Google</string>
+    <string name="search_play_store">Play Store</string>
+    <string name="search_youtube">YouTube</string>
+    <string name="no_results">Tidak ada aplikasi “%1$s”</string>
+    <string name="page_indicator">Halaman %1$d dari %2$d</string>
+    <string name="default_prompt_title">Jadikan AURA layar utama Anda</string>
+    <string name="default_prompt_action">Jadikan default</string>
+    <string name="dismiss">Tutup</string>
+    <string name="home_empty_hint">Tekan lama aplikasi di laci untuk menambahkannya di sini</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="loading_apps">Memuat…</string>
+    <string name="folder_name_hint">Nama folder</string>
     <string name="open_drawer">Semua aplikasi</string>
 
-    <string name="pref_cat_home">Layar home</string>
-    <string name="pref_columns">Jumlah kolom</string>
-    <string name="pref_labels">Tampilkan nama aplikasi</string>
-    <string name="pref_dock">Tampilkan dock</string>
-    <string name="pref_clock">Tampilkan jam</string>
-    <string name="pref_cat_drawer">Laci aplikasi</string>
-    <string name="pref_keyboard">Buka keyboard otomatis</string>
-    <string name="pref_keyboard_sum">Langsung ketik untuk mencari saat laci dibuka</string>
-    <string name="pref_cat_general">Umum</string>
-    <string name="pref_default">Jadikan launcher utama</string>
-    <string name="pref_default_sum">Pilih Pocket Launcher sebagai aplikasi home</string>
-    <string name="pref_reset">Atur ulang tata letak</string>
-    <string name="pref_reset_sum">Kosongkan layar home dan dock</string>
-    <string name="reset_done">Tata letak diatur ulang</string>
+    <string name="add_to_home">Tambah ke Beranda</string>
+    <string name="remove_from_home">Hapus</string>
+    <string name="app_info">Info aplikasi</string>
+    <string name="hide_app">Sembunyikan</string>
+    <string name="uninstall">Copot</string>
+    <string name="cannot_open">Aplikasi ini tidak bisa dibuka</string>
+    <string name="home_full">Beranda sudah penuh</string>
+    <string name="added_to_home">Ditambahkan ke Beranda</string>
+    <string name="app_hidden">%1$s disembunyikan. Tampilkan lagi di Pengaturan › Aplikasi tersembunyi</string>
+    <string name="undo">Urungkan</string>
+
+    <string name="wallpaper">Wallpaper</string>
+    <string name="settings">Pengaturan</string>
+    <string name="widgets">Widget</string>
+
+    <string name="section_appearance">Tampilan</string>
+    <string name="section_home">Layar utama</string>
+    <string name="section_drawer">Laci aplikasi</string>
+    <string name="section_system">Sistem</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Otomatis</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="accent">Warna aksen</string>
+    <string name="icon_size">Ukuran ikon</string>
+    <string name="icon_size_value">%1$d%%</string>
+    <string name="home_columns">Kolom</string>
+    <string name="home_rows">Baris</string>
+    <string name="drawer_columns">Kolom</string>
+    <string name="home_labels">Nama aplikasi</string>
+    <string name="show_clock">Jam dan tanggal</string>
+    <string name="show_search">Kolom cari di layar utama</string>
+    <string name="show_dock">Dock</string>
+    <string name="drawer_keyboard">Buka keyboard bersama laci</string>
+    <string name="drawer_keyboard_summary">Geser ke atas langsung menampilkan keyboard</string>
+    <string name="hidden_apps">Aplikasi tersembunyi</string>
+    <string name="hidden_apps_summary">%1$d tersembunyi · tetap muncul saat dicari</string>
+    <string name="hidden_apps_summary_none">Jauhkan aplikasi dari laci</string>
+    <string name="hidden_apps_help">Aplikasi tersembunyi tidak tampil di laci aplikasi, tetapi tetap muncul saat Anda mencarinya.</string>
+    <string name="hidden_apps_empty">Tidak ada aplikasi</string>
+    <string name="default_launcher">Aplikasi layar utama</string>
+    <string name="default_launcher_yes">AURA adalah layar utama Anda</string>
+    <string name="default_launcher_no">Ketuk untuk menjadikan AURA layar utama</string>
+    <string name="backup">Cadangkan tata letak dan pengaturan</string>
+    <string name="backup_summary">Simpan semuanya ke sebuah file</string>
+    <string name="restore">Pulihkan dari cadangan</string>
+    <string name="restore_summary">Menggantikan tata letak saat ini</string>
+    <string name="backup_done">Cadangan disimpan</string>
+    <string name="backup_failed">Gagal mencadangkan</string>
+    <string name="restore_done">Tata letak dipulihkan</string>
+    <string name="restore_failed">File ini bukan cadangan AURA</string>
+    <string name="version">Versi %1$s</string>
+    <string name="decrease">Kurangi</string>
+    <string name="increase">Tambah</string>
+    <string name="accent_option">Aksen %1$d</string>
+    <string name="section_glass">Efek kaca</string>
+    <string name="blur_strength">Blur latar</string>
+    <string name="blur_off">Mati</string>
+    <string name="blur_summary">Seberapa buram wallpaper di belakang laci aplikasi, folder, menu, dan layar ini.</string>
+    <string name="blur_unavailable">HP ini belum bisa blur saat ini (perlu Android 12 ke atas dan mode hemat baterai mati). Panel memakai warna yang lebih pekat sebagai gantinya.</string>
+    <string name="glass_transparency">Transparansi panel</string>
+    <string name="glass_transparency_summary">Seberapa banyak wallpaper terlihat menembus panel, dock, dan kolom pencarian.</string>
+    <string name="hide_nav_bar">Sembunyikan bilah navigasi</string>
+    <string name="hide_nav_bar_summary">Geser dari tepi bawah untuk menampilkannya sebentar. Berlaku untuk navigasi tombol.</string>
+    <string name="section_motion">Gerakan</string>
+    <string name="page_effect">Transisi halaman</string>
+    <string name="effect_slide">Geser</string>
+    <string name="effect_zoom">Zoom</string>
+    <string name="effect_tilt">Miring</string>
+    <string name="anim_speed">Kecepatan animasi</string>
+    <string name="speed_calm">Tenang</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_snappy">Gesit</string>
+    <string name="haptics">Getaran</string>
+    <string name="haptics_summary">Getaran singkat saat mengangkat ikon atau membuka menu.</string>
+    <string name="show_indicator">Titik halaman</string>
+    <string name="show_indicator_summary">Tampilkan posisi halaman layar utama.</string>
+    <string name="wallpaper_scroll">Wallpaper ikut bergeser</string>
+    <string name="wallpaper_scroll_summary">Wallpaper ikut bergeser pelan saat kamu menggeser halaman.</string>
+    <string name="drawer_labels">Nama aplikasi di laci</string>
+    <string name="clock_picker_title">Pilih model jam</string>
+    <string-array name="clock_styles">
+        <item>Klasik</item>
+        <item>Tipis tengah</item>
+        <item>Tumpuk</item>
+        <item>Analog</item>
+        <item>Kata</item>
+        <item>Kartu</item>
+        <item>Pixel</item>
+        <item>Cincin menit</item>
+        <item>Progres hari</item>
+        <item>Kalender</item>
+        <item>Garis tepi</item>
+        <item>Dua tebal</item>
+        <item>Mungil</item>
+        <item>Titik jam</item>
+        <item>Strip pekan</item>
+        <item>Busur hari</item>
+        <item>Neon</item>
+        <item>Biner</item>
+    </string-array>
+    <string name="clock_size">Ukuran jam %1$d%%</string>
+    <string name="gestures_title">Navigasi gerakan</string>
+    <string name="gestures_subtitle">Geser dari tepi layar sebagai pengganti tombol</string>
+    <string name="gesture_service_name">Gerakan AURA</string>
+    <string name="gesture_service_description">AURA memakai Aksesibilitas hanya untuk menampilkan area sentuh tipis di tepi layar dan menekan Kembali, Beranda, Terbaru, serta aksi lain yang Anda pilih. AURA tidak membaca layar, ketikan, atau data apa pun, dan tidak mengirim apa pun.</string>
+    <string name="gesture_permission">Izin Aksesibilitas</string>
+    <string name="gesture_on">Aktif</string>
+    <string name="gesture_off">Mati. Ketuk untuk mengaktifkan</string>
+    <string name="gesture_open_settings">Buka pengaturan</string>
+    <string name="gesture_restricted">Tombolnya abu-abu atau diblokir?</string>
+    <string name="gesture_restricted_summary">Buka info aplikasi, lalu menu di atas, lalu Izinkan setelan terbatas</string>
+    <string name="gesture_active">Gerakan aktif</string>
+    <string name="gesture_active_summary">Matikan untuk langsung menghapus area sentuh</string>
+    <string name="gesture_section_actions">Fungsi tiap geseran</string>
+    <string name="gesture_section_areas">Area sentuh</string>
+    <string name="gesture_section_buttons">Sembunyikan tiga tombol (lanjutan)</string>
+    <string name="gesture_left">Tepi kiri</string>
+    <string name="gesture_right">Tepi kanan</string>
+    <string name="gesture_bottom">Tepi bawah</string>
+    <string name="gesture_edge_width">Lebar tepi samping</string>
+    <string name="gesture_edge_height">Tinggi tepi samping</string>
+    <string name="gesture_bottom_height">Tinggi tepi bawah</string>
+    <string name="gesture_distance">Jarak geser</string>
+    <string name="gesture_indicator">Garis di bawah</string>
+    <string name="gesture_landscape">Mati saat lanskap (game, video)</string>
+    <string name="gesture_hide_buttons">Salin perintah sembunyikan tombol</string>
+    <string name="gesture_show_buttons">Salin perintah kembalikan tombol</string>
+    <string name="gesture_hide_warning">Aktifkan dan coba gerakan dulu. Tanpa itu Anda tidak bisa bernavigasi. Untuk membatalkan, jalankan: %1$s</string>
+    <string name="gesture_copied">Perintah disalin</string>
+    <string name="gesture_buttons_help">Jalankan perintah di shell ADB pada HP, misalnya LADB dengan debugging nirkabel. Ini cara komunitas untuk HP Xiaomi dan belum tentu jalan di semua versi. Simpan perintah pengembali di tempat yang bisa Anda tempel.</string>
+    <string-array name="gesture_names">
+        <item>Geser dari samping</item>
+        <item>Geser dari samping lalu tahan</item>
+        <item>Geser ke atas</item>
+        <item>Geser ke atas lalu tahan</item>
+        <item>Geser ke kiri di bawah</item>
+        <item>Geser ke kanan di bawah</item>
+    </string-array>
+    <string-array name="gesture_actions">
+        <item>Tidak ada</item>
+        <item>Kembali</item>
+        <item>Beranda</item>
+        <item>Aplikasi terbaru</item>
+        <item>Notifikasi</item>
+        <item>Setelan cepat</item>
+        <item>Tangkapan layar</item>
+        <item>Kunci layar</item>
+        <item>Menu daya</item>
+    </string-array>
+    <string name="gesture_auto_hide">Sembunyikan tombol otomatis</string>
+    <string name="gesture_auto_hide_summary">Hilang saat gerakan berfungsi, muncul lagi saat gerakan mati</string>
+    <string name="gesture_grant">Izin sekali saja (ADB)</string>
+    <string name="gesture_granted">Sudah diberikan</string>
+    <string name="gesture_not_granted">Belum diberikan. Ketuk untuk menyalin perintah</string>
+    <string name="gesture_grant_help">Jalankan sekali di shell ADB (misalnya LADB), lalu buka lagi layar ini:\n\n%1$s</string>
+    <string name="widget_search">Cari widget</string>
+    <string name="widget_size">%1$d × %2$d</string>
+    <string name="widget_remove">Hapus</string>
+    <string name="widget_reconfigure">Atur</string>
+    <string name="widget_done">Selesai</string>
+    <string name="widget_unavailable">Widget tidak tersedia</string>
+    <string name="widget_failed">Widget ini tidak bisa ditambahkan</string>
+    <string name="widget_none">Tidak ada aplikasi yang menyediakan widget</string>
+    <string name="home_gestures">Gerakan layar utama</string>
+    <string name="home_gestures_summary">Ketuk dua kali, geser, dan cubit di ruang kosong</string>
+    <string name="home_gestures_help">Gerakan hanya bekerja di ruang kosong, jadi ikon dan widget tetap bisa diketuk seperti biasa. Geseran yang dimulai di area gestur bawah milik sistem dibiarkan untuk sistem.</string>
+    <string name="home_gesture_needs_service">Ini perlu Gerakan AURA (Aksesibilitas) diaktifkan</string>
+    <string name="gesture_turn_on">Aktifkan</string>
+    <string-array name="home_gesture_names">
+        <item>Geser ke atas</item>
+        <item>Geser ke bawah</item>
+        <item>Ketuk dua kali</item>
+        <item>Cubit</item>
+    </string-array>
+    <string-array name="home_actions">
+        <item>Tidak ada</item>
+        <item>Semua aplikasi</item>
+        <item>Cari</item>
+        <item>Notifikasi</item>
+        <item>Setelan cepat</item>
+        <item>Widget</item>
+        <item>Wallpaper</item>
+        <item>Pengaturan AURA</item>
+        <item>Matikan layar</item>
+    </string-array>
+    <string name="icon_shape">Bentuk ikon</string>
+    <string name="shape_rounded">Kotak tumpul</string>
+    <string name="shape_soft">Lembut</string>
+    <string name="shape_circle">Bulat</string>
+    <string name="shape_system">Asli</string>
+    <string name="themed_icons">Ikon bertema</string>
+    <string name="themed_icons_summary">Semua ikon digambar ulang dengan satu set warna di atas latar gradien lembut</string>
+    <string name="themed_icons_unavailable">Butuh Android 13 atau lebih baru</string>
+    <string name="icon_pack">Paket ikon</string>
+    <string name="icon_pack_none">Ikon sistem</string>
+    <string name="icon_pack_help">Paket ikon dari Play Store muncul di sini. Aplikasi yang tidak ada di paket tetap memakai ikonnya sendiri dengan bentuk yang dipilih.</string>
+    <string name="icon_pack_get">Cari paket ikon di Play Store</string>
+    <string name="icon_pack_count">%1$d ikon</string>
+    <string name="edit_icon">Ubah ikon &amp; nama</string>
+    <string name="edit_icon_title">Ikon &amp; nama</string>
+    <string name="edit_icon_name">Nama</string>
+    <string name="edit_icon_name_hint">Asli: %1$s</string>
+    <string name="edit_icon_default">Bawaan</string>
+    <string name="edit_icon_from_packs">Saran</string>
+    <string name="edit_icon_browse">Semua ikon di %1$s</string>
+    <string name="edit_icon_search">Cari ikon</string>
+    <string name="edit_icon_reset">Kembalikan semula</string>
+    <string name="edit_icon_photo_failed">Foto ini tidak bisa dipakai sebagai ikon</string>
+    <string name="edit_icon_gallery">Pilih foto dari galeri</string>
+    <string name="edit_icon_no_packs">Pasang paket ikon untuk memilih ikon lain.</string>
+    <string name="edit_icon_save">Simpan</string>
+    <string name="effect_cube">Kubus</string>
+    <string name="effect_flip">Balik</string>
+    <string name="effect_depth">Kedalaman</string>
+    <string name="effect_fade">Pudar</string>
+    <string name="effect_fan">Kipas</string>
+    <string name="preview_icons_hint">Aplikasi Anda, seperti nanti tampil</string>
+    <string name="preview_play">Ketuk pratinjau untuk memutar efek geser</string>
+    <string name="icon_tint">Warna ikon</string>
+    <string name="tint_accent">Aksen</string>
+    <string name="tint_multi">Warna-warni</string>
+    <string name="tint_sea">Laut</string>
+    <string name="tint_dusk">Senja</string>
+    <string name="tint_forest">Hutan</string>
+    <string name="tint_lavender">Lavender</string>
+    <string name="tint_rose">Mawar</string>
+    <string name="tint_mint">Mint</string>
+    <string name="tint_citrus">Jeruk</string>
+    <string name="tint_coffee">Kopi</string>
+    <string name="tint_snow">Salju</string>
+    <string name="tint_night">Malam</string>
+    <string name="tint_charcoal">Arang</string>
+    <string name="section_badges">Badge notifikasi</string>
+    <string name="badges">Tampilkan badge</string>
+    <string name="badges_summary">Titik di aplikasi yang punya notifikasi baru. Hanya jumlahnya yang dibaca, bukan isinya.</string>
+    <string name="badge_access">Akses notifikasi</string>
+    <string name="badge_access_on">Sudah diberikan</string>
+    <string name="badge_access_off">Belum diberikan. Ketuk untuk mengizinkan. Kalau tombolnya abu-abu: Info aplikasi › ⋮ › Izinkan setelan terbatas.</string>
+    <string name="badge_style">Gaya badge</string>
+    <string name="badge_dot">Titik</string>
+    <string name="badge_number">Angka</string>
+    <string name="drawer_sort">Urutkan aplikasi</string>
+    <string name="sort_az">A–Z</string>
+    <string name="sort_za">Z–A</string>
+    <string name="sort_newest">Terbaru</string>
+    <string name="page_appearance_summary">Tema, aksen, bentuk &amp; warna ikon, paket ikon</string>
+    <string name="page_glass_summary">Blur dan transparansi panel</string>
+    <string name="page_motion_summary">Efek geser halaman, kecepatan, getaran</string>
+    <string name="page_home_summary">Grid, dock, gestur</string>
+    <string name="page_drawer_summary">Urutan, kolom, aplikasi tersembunyi</string>
+    <string name="page_badges_summary">Titik di aplikasi yang ada notifikasi</string>
+    <string name="page_system_summary">Navigasi gestur, cadangan, pulihkan</string>
+    <string name="clock_style">Gaya jam</string>
+    <string name="clock_size_title">Ukuran jam</string>
+    <string name="section_clock">Jam</string>
+    <string name="page_clock_summary">Gaya jam, ukuran, tampil atau sembunyi</string>
+    <string name="settings_search">Cari pengaturan</string>
+    <string name="settings_search_none">Tidak ditemukan</string>
+    <string name="blur_image">Blur dari gambar wallpaper</string>
+    <string name="blur_image_summary">Pakai ini kalau panel hanya transparan dan tidak blur. Butuh wallpaper gambar diam.</string>
+    <string name="blur_pick">Pilih gambar untuk blur</string>
+    <string name="blur_pick_picked">Memakai gambar pilihanmu. Pilih gambar yang sama dengan wallpaper.</string>
+    <string name="blur_pick_system">Memakai wallpaper.</string>
+    <string name="blur_pick_failed">Wallpaper tidak bisa dibaca. Ketuk lalu pilih gambar wallpaper dari galeri.</string>
+    <string name="shortcut_added">Pintasan ditambahkan ke layar utama</string>
+    <string name="shortcut_failed">Pintasan tidak bisa ditambahkan</string>
+    <string name="blur_pick_colors">Memakai warna wallpaper. Pilih gambar wallpaper agar blur lebih mirip.</string>
+    <string name="blur_pick_stale">Wallpaper sudah berganti. Sementara memakai warnanya; pilih gambar barunya agar pas.</string>
+    <string name="wallpaper_change">Ganti wallpaper</string>
+    <string name="wallpaper_setting">Mengganti wallpaper…</string>
+    <string name="wallpaper_changed">Wallpaper diganti; blur ikut otomatis</string>
+    <string name="wallpaper_failed">Wallpaper tidak bisa diganti</string>
+    <string name="wallpaper_more">Wallpaper lainnya (hidup, tema)</string>
+    <string name="clock_align">Posisi jam</string>
+    <string name="align_auto">Bawaan</string>
+    <string name="align_left">Kiri</string>
+    <string name="align_center">Tengah</string>
+    <string name="align_right">Kanan</string>
+    <string name="clock_position">Jarak dari atas</string>
+    <string name="clock_position_summary">Jam turun ke bawah; ikon bergeser memberi ruang.</string>
+    <string name="section_music">Pemutar musik</string>
+    <string name="page_music_summary">Kartu pemutar di beranda</string>
+    <string name="music_show">Tampilkan pemutar musik</string>
+    <string name="music_show_summary">Muncul di bawah jam saat ada pemutar yang terbuka. Perlu akses notifikasi.</string>
+    <string name="music_place">Letak</string>
+    <string name="place_top">Bawah jam</string>
+    <string name="place_bottom">Atas dock</string>
+    <string name="music_style">Tampilan</string>
+    <string name="music_pill">Kapsul</string>
+    <string name="music_slim">Ramping</string>
+    <string name="music_card">Kartu</string>
+    <string name="music_wave">Gelombang</string>
+    <string name="music_bubble">Gelembung</string>
+    <string name="music_demo_app">Musik</string>
+    <string name="access_guide_title">Izinkan akses notifikasi</string>
+    <string name="access_guide_enable">Aktifkan akses</string>
+    <string name="music_square">Kotak</string>
+    <string name="music_circle">Bulat</string>
+    <string name="music_disc">Piringan</string>
+    <string name="music_poster">Poster</string>
+    <string name="music_leaf">Daun</string>
+    <string name="music_hex">Segi enam</string>
+    <string name="music_stack">Tumpuk</string>
+    <string name="music_bar">Batang</string>
+    <string name="music_notch">Sudut</string>
+    <string name="music_badge">Lencana</string>
+    <string name="home_apps_add">Tambah</string>
+    <string name="home_apps_title">Aplikasi di beranda</string>
+    <string name="home_apps_help">Centang aplikasi yang ingin tampil di beranda. Hapus centang untuk mengeluarkannya. Aplikasinya tidak ikut terhapus.</string>
+    <string name="wallpaper_screen_title">Ganti wallpaper</string>
+    <string name="wallpaper_pick_other">Ganti gambar</string>
+    <string name="wallpaper_apply">Pasang</string>
+    <string name="wallpaper_target_home">Beranda</string>
+    <string name="wallpaper_target_lock">Layar kunci</string>
+    <string name="wallpaper_target_both">Keduanya</string>
+    <string name="wallpaper_loading">Membuka gambar…</string>
+    <string name="wallpaper_applying">Memasang wallpaper…</string>
+    <string name="place_free">Bebas</string>
+    <string name="music_free_hint">Bebas: pemutar jadi seperti widget di beranda. Tekan lama kartunya untuk memindah, mengubah ukuran, atau menghapus.</string>
+    <string name="align_free">Bebas</string>
+    <string name="clock_free_hint">Bebas: jam jadi seperti widget di beranda. Tekan lama jam untuk memindah, mengubah ukuran, atau menghapus.</string>
+    <string name="music_picker_title">Pilih model musik</string>
+    <string name="music_move_resize">Pindah atau ubah ukuran</string>
+    <string name="music_hides_clock">Jam gantian dengan musik</string>
+    <string name="music_hides_clock_summary">Saat musik diputar, jam disembunyikan agar beranda tidak sesak</string>
+    <string name="keep_game_icons">Game tetap ikon asli</string>
+    <string name="keep_game_icons_summary">Ikon game tidak diubah bentuk atau warnanya, agar gambarnya tidak rusak</string>
+    <string name="tint_custom">Warna sendiri</string>
+    <string name="icon_custom_title">Warna ikon sendiri</string>
+    <string name="color_hue">Warna</string>
+    <string name="color_richness">Kepekatan</string>
+    <string name="color_brightness">Terang</string>
+    <string name="permission_step_of">Langkah %1$d dari %2$d</string>
+    <string name="permission_next">Lanjut</string>
+    <string name="permission_back">Kembali</string>
+    <string name="permission_skip">Langsung ke akhir</string>
+    <string name="permission_close">Tutup</string>
+    <string name="permission_done">Izin sudah aktif</string>
+    <string name="access_step1_title">Buka Info aplikasi</string>
+    <string name="access_step1_body">Android memblokir izin ini untuk aplikasi dari luar Play Store. Ketuk tombol di bawah untuk membuka Info aplikasi AURA. Setelah itu kembali ke sini.</string>
+    <string name="access_step1_button">Buka Info aplikasi</string>
+    <string name="access_step2_title">Izinkan setelan terbatas</string>
+    <string name="access_step2_body">Di Info aplikasi, ketuk ⋮ (tiga titik) di pojok kanan atas, lalu pilih “Izinkan setelan terbatas”. Jika menunya tidak ada, izin ini sudah terbuka; lanjut saja.</string>
+    <string name="access_step3_title">Aktifkan akses</string>
+    <string name="access_step3_body">Ketuk “Aktifkan akses”, lalu nyalakan AURA di daftar. Panduan ini tertutup sendiri begitu izinnya aktif.</string>
+    <string name="nav_always">Sembunyikan terus</string>
+    <string name="nav_always_summary">Tombol langsung hilang lagi walau digeser dari bawah. Menu aplikasi terbaru jadi tidak bisa dibuka dari beranda.</string>
+    <string name="nav_phone_hint">Catatan: sebagian HP (beberapa Xiaomi/HyperOS) tidak mengizinkan beranda menyembunyikan tombol. Kalau tombol tetap tampil, buka Setelan HP → Layar penuh, lalu pilih “Gestur layar penuh”.</string>
+    <string name="nav_warn_title">Tombol navigasi tidak mau hilang</string>
+    <string name="nav_warn_body">HP kamu tidak mengizinkan beranda menyembunyikan tombol. Cara pasti: buka Setelan HP → Layar penuh (atau Tampilan layar penuh), lalu pilih “Gestur layar penuh”. Kembali ke beranda, dan tombolnya tidak ada lagi.</string>
+    <string name="nav_warn_open">Buka Setelan HP</string>
+    <string name="theme_template_title">Tema siap pakai</string>
+    <string name="theme_template_sub">Wallpaper, warna, dan susunan beranda sekali ketuk</string>
+    <string name="theme_template_summary">Pilih wallpaper; warna dan beranda ikut diatur</string>
+    <string name="theme_arrange">Isi beranda dengan app penting</string>
+    <string name="theme_arrange_summary">Gmail, WhatsApp, Instagram, Maps, Play Store, dan lainnya yang terpasang. Susunan beranda lama diganti.</string>
+    <string name="theme_street">Jalan pagi</string>
+    <string name="theme_cat_wall">Kucing di tembok</string>
+    <string name="theme_porch">Beranda teduh</string>
+    <string name="theme_field">Ladang kuning</string>
+    <string name="theme_confirm_title">Pasang tema “%1$s”?</string>
+    <string name="theme_compact">Pengaturan ringkas</string>
+    <string name="theme_compact_summary">Kolom 4 × baris 6 di potret, jam dan ikon ukuran terkecil. Selalu aktif saat beranda diisi.</string>
+    <string name="theme_confirm_visual">Mengganti wallpaper beranda dan layar kunci serta warna aksen.</string>
+    <string name="theme_confirm_compact">Mengatur potret ke kolom 4 × baris 6 dengan jam dan ikon ukuran terkecil.</string>
+    <string name="theme_confirm_arrange">SUSUNAN BERANDA diganti dengan app penting. Susunan lama tidak bisa dikembalikan, kecuali kamu punya cadangan.</string>
+    <string name="theme_apply">Pasang</string>
+    <string name="theme_applying">Memasang tema…</string>
+    <string name="theme_done">Tema terpasang</string>
+    <string name="theme_failed">Tema gagal dipasang. Coba lagi.</string>
+    <string name="show_calendar">Kalender bulan</string>
+    <string name="show_calendar_summary">Kalender minimalis di beranda. Tahan untuk menggeser atau mengubah ukuran; ketuk untuk membuka aplikasi kalender.</string>
+    <string name="folder_style_menu">Tampilan isi folder</string>
+    <string name="folder_look_menu">Bentuk folder di beranda</string>
+    <string name="folder_look_title">Bentuk folder di beranda</string>
+    <string name="look_tile">Kotak</string>
+    <string name="look_circle">Bulat</string>
+    <string name="look_outline">Garis</string>
+    <string name="look_bare">Tanpa latar</string>
+    <string name="look_stack">Bertumpuk</string>
+    <string name="folder_picker_title">Tampilan isi folder</string>
+    <string name="folder_card">Kartu</string>
+    <string name="folder_sheet">Laci bawah</string>
+    <string name="folder_float">Melayang</string>
+    <string name="folder_wide">Lebar</string>
+    <string name="folder_columns">Kolom</string>
+    <string name="folder_columns_auto">Otomatis</string>
+    <string name="section_widgets">Widget</string>
+    <string name="page_widgets_summary">Jam, musik, kalender</string>
+    <string name="widgets_hint">Tambah widget: tahan bagian kosong di beranda, lalu Widget. Tahan widget mana pun untuk memindah, mengubah ukuran, mengganti gaya, atau menghapusnya.</string>
+    <string name="own_clock">Jam</string>
+    <string name="own_music">Musik</string>
+    <string name="own_calendar">Kalender</string>
+    <string name="on_home">Di beranda</string>
+    <string name="music_on_home_summary">Menampilkan lagu yang diputar; redup saat tidak ada lagu</string>
+    <string name="widget_style">Gaya</string>
+    <string name="widget_on_home">Sudah di beranda</string>
+    <string name="accent_auto">Warna dari wallpaper</string>
+    <string name="accent_auto_summary">Warna aksen mengikuti warna utama wallpaper</string>
+    <string name="drawer_suggest">Sering dipakai</string>
+    <string name="drawer_suggest_summary">Baris aplikasi yang paling sering kamu buka, di atas laci</string>
+    <string name="calc_copied">%1$s disalin</string>
+    <string name="sys_open">Buka setelan %1$s</string>
+    <string name="sys_wifi">Wi‑Fi</string>
+    <string name="sys_bluetooth">Bluetooth</string>
+    <string name="sys_data">data seluler</string>
+    <string name="sys_hotspot">hotspot</string>
+    <string name="sys_battery">baterai</string>
+    <string name="sys_display">layar</string>
+    <string name="sys_sound">suara</string>
+    <string name="sys_apps">aplikasi</string>
+    <string name="sys_storage">penyimpanan</string>
+    <string name="sys_location">lokasi</string>
+    <string name="sys_security">keamanan</string>
+    <string name="sys_date">tanggal dan waktu</string>
+    <string name="sys_language">bahasa</string>
+    <string name="sys_notifications">notifikasi</string>
+    <string name="sys_airplane">mode pesawat</string>
+    <string name="sys_nfc">NFC</string>
+    <string name="sys_accessibility">aksesibilitas</string>
+    <string name="sys_developer">opsi pengembang</string>
+    <string name="cat_all">Semua</string>
+    <string name="cat_game">Game</string>
+    <string name="cat_social">Sosial</string>
+    <string name="cat_media">Media</string>
+    <string name="cat_photo">Foto</string>
+    <string name="cat_productivity">Produktivitas</string>
+    <string name="cat_info">Berita &amp; peta</string>
+    <string name="cat_other">Lainnya</string>
+    <string name="cat_folder_ask">Jadikan “%1$s” folder di beranda?</string>
+    <string name="cat_folder_done">Folder “%1$s” ditambahkan ke beranda</string>
+    <string name="cat_hint">Tahan kategori untuk menjadikannya folder di beranda</string>
+    <string name="cat_folder_make">Buat folder</string>
+    <string name="restore_report">Dipulihkan: %1$d aplikasi, %2$d folder, %3$d widget</string>
+    <string name="restore_missing">%1$d aplikasi tidak terpasang di HP ini, jadi dilewati</string>
+    <string name="restore_lost_widgets">%1$d widget dari aplikasi lain tidak bisa dipulihkan; tambahkan lagi lewat menu Widget</string>
+    <string name="restore_landscape">Tata letak landscape ikut dipulihkan</string>
+    <string name="locked_apps">Kunci aplikasi</string>
+    <string name="locked_apps_help">Aplikasi yang dicentang meminta kunci layar HP (PIN, pola, atau sidik jari) sebelum dibuka dari AURA. Membuka lewat cara lain (aplikasi terbaru, notifikasi) tidak dikunci.</string>
+    <string name="locked_apps_summary_none">Belum ada aplikasi dikunci</string>
+    <string name="locked_apps_summary">%1$d dikunci</string>
+    <string name="lock_title">Buka kunci %1$s</string>
+    <string name="lock_no_screen_lock">Pasang kunci layar di pengaturan Android untuk memakai kunci aplikasi</string>
+    <string name="hidden_out_of_search">Sembunyikan juga dari pencarian</string>
+    <string name="hidden_out_of_search_summary">Aplikasi tersembunyi tidak muncul saat mencari</string>
+    <string name="agenda_allow">Tampilkan acara kalender</string>
+    <string name="agenda_open">Buka kalender</string>
+    <string name="agenda_empty">Tidak ada acara 14 hari ke depan</string>
+    <string name="agenda_all_day">Seharian</string>
+    <string name="perm_denied">Izin tidak diberikan. Kamu bisa mengizinkannya di pengaturan Android.</string>
+    <string name="own_weather">Cuaca</string>
+    <string name="weather_need_location">Cuaca
+Ketuk untuk izinkan lokasi</string>
+    <string name="weather_loading">Cuaca
+Memuat…</string>
+    <string name="weather_unavailable">Cuaca
+Belum ada data. Ketuk untuk coba lagi</string>
+    <string name="sky_clear">Cerah</string>
+    <string name="sky_partly">Cerah berawan</string>
+    <string name="sky_cloudy">Berawan</string>
+    <string name="sky_fog">Berkabut</string>
+    <string name="sky_drizzle">Gerimis</string>
+    <string name="sky_rain">Hujan</string>
+    <string name="sky_snow">Salju</string>
+    <string name="sky_storm">Badai petir</string>
+    <string name="weather_source">Data cuaca: Open-Meteo (gratis). Hanya lokasi perkiraan yang dikirim.</string>
+    <string name="weather_fahrenheit">Pakai Fahrenheit</string>
+    <string name="weather_location_off">Nyalakan lokasi agar cuaca di tempatmu bisa dimuat</string>
+    <string name="agenda_allow_summary">Titik di tanggal yang ada acara; ketuk kalender untuk melihat acara berikutnya</string>
+    <string name="search_contacts">Cari kontak</string>
+    <string name="search_contacts_summary">Kontak ikut muncul di hasil pencarian</string>
+    <string name="usage_title">Pemakaian aplikasi</string>
+    <string name="usage_summary">Aplikasi yang paling sering kamu pakai, hari ini dan minggu ini</string>
+    <string name="usage_grant">Izinkan akses penggunaan</string>
+    <string name="usage_grant_summary">Android baru membagikan waktu layar setelah kamu menyalakan akses penggunaan untuk AURA</string>
+    <string name="usage_today">Hari ini</string>
+    <string name="usage_week">7 hari terakhir</string>
+    <string name="usage_none">Belum ada yang tercatat</string>
+    <string name="usage_hm">%1$d j %2$d mnt</string>
+    <string name="usage_m">%1$d mnt</string>
+    <string name="screen_lock_explain">AURA hanya meminta hak untuk mematikan layar. AURA tidak bisa melihat atau mengubah hal lain di HP. Untuk mencopot AURA nanti, matikan dulu hak ini di Pengaturan > Aplikasi admin perangkat.</string>
+    <string name="orient_auto">Ikut HP</string>
+    <string name="orient_portrait">Potret saja</string>
+    <string name="orient_landscape">Landscape saja</string>
+    <string name="rotate_home">Orientasi layar</string>
+    <string name="rotate_home_summary">Potret dan landscape punya tata letak, ukuran ikon, label, dan kolom sendiri-sendiri; pengaturan yang kamu ubah berlaku untuk orientasi yang sedang dipakai.</string>
+    <string name="wallpaper_rotate">Putar</string>
+    <string name="wallpaper_flip">Balik</string>
+    <string name="wallpaper_reset">Atur ulang</string>
+    <string name="wallpaper_tilt">Miring</string>
+    <string name="wallpaper_portrait">Tegak</string>
+    <string name="wallpaper_landscape">Landscape</string>
+    <string name="wallpaper_land_auto">Otomatis</string>
+    <string name="wallpaper_land_turn">Putar potret</string>
+    <string name="wallpaper_land_own">Atur sendiri</string>
+    <string name="folder_size_menu">Ukuran folder</string>
+    <string name="folder_size_title">Folder</string>
+    <string name="folder_size_label">Ukuran</string>
+    <string name="folder_size_regular">Reguler</string>
+    <string name="folder_size_large">Diperbesar</string>
+    <string name="folder_size_xxl">XXL</string>
+    <string name="folder_size_moved">Tidak ada ruang di halaman ini, folder dipindah ke tempat kosong</string>
+    <string name="tilt_wallpaper">Wallpaper miring</string>
+    <string name="tilt_wallpaper_summary">Wallpaper berganti saat HP dimiringkan. Pilih 2 sampai 4 gambar dari adegan yang sama.</string>
+    <string name="tilt_slot_left">Gambar: HP miring ke kiri</string>
+    <string name="tilt_slot_mid">Gambar: HP lurus</string>
+    <string name="tilt_slot_right">Gambar: HP miring ke kanan</string>
+    <string name="tilt_slot_empty">Belum dipilih</string>
+    <string name="tilt_slot_set">Sudah dipilih. Tekan lama untuk hapus</string>
+    <string name="tilt_range">Sudut miring</string>
+    <string name="tilt_range_summary">Seberapa jauh HP dimiringkan sampai gambar berganti penuh.</string>
+    <string name="tilt_degrees">%1$d°</string>
+    <string name="tilt_parallax">Geser kedalaman</string>
+    <string name="tilt_parallax_summary">Gambar ikut bergeser sedikit saat HP dimiringkan.</string>
+    <string name="tilt_slot_2">Gambar 2</string>
+    <string name="tilt_slot_3">Gambar 3</string>
+    <string name="tilt_slats">Efek kisi-kisi</string>
+    <string name="tilt_slats_summary">Gambar berganti lewat potongan vertikal yang berbalik satu per satu. Mati: berganti dengan pudar halus.</string>
+    <string name="tilt_invert">Tukar kiri dan kanan</string>
+    <string name="tilt_invert_summary">Nyalakan jika gambar berganti ke arah yang terbalik.</string>
+    <string name="tilt_footnote">Memakai sensor gerak. Hasil terbaik kalau keempat gambar diisi. Gambar dipotong sesuai layar dan disimpan di dalam AURA. Saat laci atau folder terbuka, wallpaper menggelap, bukan memburam.</string>
+    <string name="tilt_failed">Gambar itu tidak bisa dipakai</string>
 </resources>

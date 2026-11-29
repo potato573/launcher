@@ -1,0 +1,305 @@
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/gesture/NavButtons.kt:30: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            if (hide) state(context).edit().putBoolean("hidden_by_aura", true).commit()
+                                                                               ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/LauncherActivity.kt:1226: Warning: Field requires API level 31 (current min is 28): android.appwidget.AppWidgetProviderInfo#WIDGET_FEATURE_CONFIGURATION_OPTIONAL [InlinedApi]
+            info.widgetFeatures and android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL != 0
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/home/claude/work/AURA/app/src/main/AndroidManifest.xml:71: Warning: Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed. [DiscouragedApi]
+            android:screenOrientation="nosensor"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/SettingsActivity.kt:181: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        val res = resources.getIdentifier("tint_$id", "string", packageName)
+                            ~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/SettingsActivity.kt:387: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+    private fun pageTitle(id: String): String = getString(resources.getIdentifier("section_$id", "string", packageName))
+                                                                    ~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/SettingsActivity.kt:406: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+                val sumId = resources.getIdentifier("page_${id}_summary", "string", packageName)
+                                      ~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:60: Warning: Formatting %d followed by words ("hidden"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="hidden_apps_summary">%1$d hidden · still found by search</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:215: Warning: Formatting %d followed by words ("icons"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="icon_pack_count">%1$d icons</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/home/claude/work/AURA/app/src/main/AndroidManifest.xml:54: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:allowBackup="false"
+                             ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/claude/work/AURA/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/Snackbar.kt:65: Warning: Do not place Android context classes in static fields (static reference to Snackbar which has field message pointing to TextView); this is a memory leak [StaticFieldLeak]
+        private var current: Snackbar? = null
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/claude/work/AURA/app/src/main/res/drawable/ic_settings.xml:3: Warning: Very long vector path (1013 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+    <path android:fillColor="#FF000000" android:pathData="M19.43,12.98c0.04,-0.32 0.07,-0.64 0.07,-0.98 0,-0.34 -0.03,-0.66 -0.07,-0.98l2.11,-1.65c0.19,-0.15 0.24,-0.42 0.12,-0.64l-2,-3.46c-0.09,-0.16 -0.26,-0.25 -0.44,-0.25 -0.06,0 -0.12,0.01 -0.17,0.03l-2.49,1c-0.52,-0.4 -1.08,-0.73 -1.69,-0.98l-0.38,-2.65C14.46,2.18 14.25,2 14,2h-4c-0.25,0 -0.46,0.18 -0.49,0.42l-0.38,2.65c-0.61,0.25 -1.17,0.59 -1.69,0.98l-2.49,-1c-0.06,-0.02 -0.12,-0.03 -0.18,-0.03 -0.17,0 -0.34,0.09 -0.43,0.25l-2,3.46c-0.13,0.22 -0.07,0.49 0.12,0.64l2.11,1.65c-0.04,0.32 -0.07,0.65 -0.07,0.98 0,0.33 0.03,0.66 0.07,0.98l-2.11,1.65c-0.19,0.15 -0.24,0.42 -0.12,0.64l2,3.46c0.09,0.16 0.26,0.25 0.44,0.25 0.06,0 0.12,-0.01 0.17,-0.03l2.49,-1c0.52,0.4 1.08,0.73 1.69,0.98l0.38,2.65c0.03,0.24 0.24,0.42 0.49,0.42h4c0.25,0 0.46,-0.18 0.49,-0.42l0.38,-2.65c0.61,-0.25 1.17,-0.59 1.69,-0.98l2.49,1c0.06,0.02 0.12,0.03 0.18,0.03 0.17,0 0.34,-0.09 0.43,-0.25l2,-3.46c0.12,-0.22 0.07,-0.49 -0.12,-0.64l-2.11,-1.65zM12,15.5c-1.93,0 -3.5,-1.57 -3.5,-3.5s1.57,-3.5 3.5,-3.5 3.5,1.57 3.5,3.5 -1.57,3.5 -3.5,3.5z" />
+                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "VectorPath":
+   Using long vector paths is bad for performance. There are several ways to
+   make the pathData shorter:
+   * Using less precision
+   * Removing some minor details
+   * Using the Android Studio vector conversion tool
+   * Rasterizing the image (converting to PNG)
+
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:16: Warning: The resource R.string.home_empty_hint appears to be unused [UnusedResources]
+    <string name="home_empty_hint">Long-press an app in the drawer to add it here</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:28: Warning: The resource R.string.home_full appears to be unused [UnusedResources]
+    <string name="home_full">No free space on Home</string>
+            ~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:39: Warning: The resource R.string.section_appearance appears to be unused [UnusedResources]
+    <string name="section_appearance">Appearance</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:40: Warning: The resource R.string.section_home appears to be unused [UnusedResources]
+    <string name="section_home">Home screen</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:41: Warning: The resource R.string.section_drawer appears to be unused [UnusedResources]
+    <string name="section_drawer">App drawer</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:42: Warning: The resource R.string.section_system appears to be unused [UnusedResources]
+    <string name="section_system">System</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:63: Warning: The resource R.string.hidden_apps_empty appears to be unused [UnusedResources]
+    <string name="hidden_apps_empty">No apps</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:79: Warning: The resource R.string.section_glass appears to be unused [UnusedResources]
+    <string name="section_glass">Glass</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:88: Warning: The resource R.string.section_motion appears to be unused [UnusedResources]
+    <string name="section_motion">Motion</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:210: Warning: The resource R.string.themed_icons_unavailable appears to be unused [UnusedResources]
+    <string name="themed_icons_unavailable">Needs Android 13 or newer</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:226: Warning: The resource R.string.edit_icon_save appears to be unused [UnusedResources]
+    <string name="edit_icon_save">Save</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:235: Warning: The resource R.string.tint_accent appears to be unused [UnusedResources]
+    <string name="tint_accent">Accent</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:236: Warning: The resource R.string.tint_multi appears to be unused [UnusedResources]
+    <string name="tint_multi">Colorful</string>
+            ~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:237: Warning: The resource R.string.tint_sea appears to be unused [UnusedResources]
+    <string name="tint_sea">Sea</string>
+            ~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:238: Warning: The resource R.string.tint_dusk appears to be unused [UnusedResources]
+    <string name="tint_dusk">Dusk</string>
+            ~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:239: Warning: The resource R.string.tint_forest appears to be unused [UnusedResources]
+    <string name="tint_forest">Forest</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:240: Warning: The resource R.string.tint_lavender appears to be unused [UnusedResources]
+    <string name="tint_lavender">Lavender</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:241: Warning: The resource R.string.tint_rose appears to be unused [UnusedResources]
+    <string name="tint_rose">Rose</string>
+            ~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:242: Warning: The resource R.string.tint_mint appears to be unused [UnusedResources]
+    <string name="tint_mint">Mint</string>
+            ~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:243: Warning: The resource R.string.tint_citrus appears to be unused [UnusedResources]
+    <string name="tint_citrus">Citrus</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:244: Warning: The resource R.string.tint_coffee appears to be unused [UnusedResources]
+    <string name="tint_coffee">Coffee</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:245: Warning: The resource R.string.tint_snow appears to be unused [UnusedResources]
+    <string name="tint_snow">Snow</string>
+            ~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:246: Warning: The resource R.string.tint_night appears to be unused [UnusedResources]
+    <string name="tint_night">Night</string>
+            ~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:247: Warning: The resource R.string.tint_charcoal appears to be unused [UnusedResources]
+    <string name="tint_charcoal">Charcoal</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:248: Warning: The resource R.string.section_badges appears to be unused [UnusedResources]
+    <string name="section_badges">Notification badges</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:261: Warning: The resource R.string.page_appearance_summary appears to be unused [UnusedResources]
+    <string name="page_appearance_summary">Theme, accent, icon shape, colors, icon packs</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:262: Warning: The resource R.string.page_glass_summary appears to be unused [UnusedResources]
+    <string name="page_glass_summary">Blur and transparency of panels</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:263: Warning: The resource R.string.page_motion_summary appears to be unused [UnusedResources]
+    <string name="page_motion_summary">Page swipe effect, speed, vibration</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:264: Warning: The resource R.string.page_home_summary appears to be unused [UnusedResources]
+    <string name="page_home_summary">Grid, clock, dock, gestures</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:265: Warning: The resource R.string.page_drawer_summary appears to be unused [UnusedResources]
+    <string name="page_drawer_summary">Sort, columns, hidden apps</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:266: Warning: The resource R.string.page_badges_summary appears to be unused [UnusedResources]
+    <string name="page_badges_summary">Dots on apps with notifications</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/res/values/strings.xml:267: Warning: The resource R.string.page_system_summary appears to be unused [UnusedResources]
+    <string name="page_system_summary">Gesture navigation, backup, restore</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/SettingsUi.kt:216: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+            text = current.toString()
+                   ~~~~~~~~~~~~~~~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/ui/SettingsUi.kt:221: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+            valueView.text = current.toString()
+                             ~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/gesture/GestureService.kt:104: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (settings.left) add(Edge.LEFT, dp(settings.edgeWidth), sideHeight, Gravity.BOTTOM or Gravity.LEFT, bottomHeight)
+                                                                                                        ~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/gesture/GestureService.kt:105: Warning: Use "Gravity.END" instead of "Gravity.RIGHT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+        if (settings.right) add(Edge.RIGHT, dp(settings.edgeWidth), sideHeight, Gravity.BOTTOM or Gravity.RIGHT, bottomHeight)
+                                                                                                          ~~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/gesture/GestureService.kt:160: Warning: Use "Gravity.START" instead of "Gravity.LEFT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+                    Edge.LEFT -> Gravity.LEFT or Gravity.TOP
+                                         ~~~~
+/home/claude/work/AURA/app/src/main/java/io/github/potato573/aura/gesture/GestureService.kt:161: Warning: Use "Gravity.END" instead of "Gravity.RIGHT" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+                    Edge.RIGHT -> Gravity.RIGHT or Gravity.TOP
+                                          ~~~~~
+
+   Explanation for issues of type "RtlHardcoded":
+   Using Gravity#LEFT and Gravity#RIGHT can lead to problems when a layout is
+   rendered in locales where text flows from right to left. Use Gravity#START
+   and Gravity#END instead. Similarly, in XML gravity and layout_gravity
+   attributes, use start rather than left.
+
+   For XML attributes such as paddingLeft and layout_marginLeft, use
+   paddingStart and layout_marginStart. NOTE: If your minSdkVersion is less
+   than 17, you should add both the older left/right attributes as well as the
+   new start/end attributes. On older platforms, where RTL is not supported
+   and the start/end attributes are unknown and therefore ignored, you need
+   the older left/right attributes. There is a separate lint check which
+   catches that type of error.
+
+   (Note: For Gravity#LEFT and Gravity#START, you can use these constants even
+   when targeting older platforms, because the start bitmask is a superset of
+   the left bitmask. Therefore, you can use gravity="start" rather than
+   gravity="left|start".)
+
+0 errors, 50 warnings

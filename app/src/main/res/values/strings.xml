@@ -1,35 +1,548 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pocket Launcher</string>
-    <string name="settings">Launcher settings</string>
-    <string name="search_hint">Search apps</string>
-    <string name="home_empty_hint">Swipe up for all apps.\nLong-press an app to add it here.</string>
-    <string name="add_to_home">Add to home</string>
-    <string name="add_to_dock">Add to dock</string>
-    <string name="move_to_home">Move to home</string>
-    <string name="move_to_dock">Move to dock</string>
-    <string name="remove">Remove</string>
-    <string name="app_info">App info</string>
-    <string name="uninstall">Uninstall</string>
-    <string name="wallpaper">Change wallpaper</string>
-    <string name="already_added">Already there</string>
-    <string name="dock_full">Dock is full (max %d)</string>
-    <string name="cannot_open">Cannot open app</string>
-    <string name="no_results">No apps found</string>
+    <string name="app_name" translatable="false">AURA</string>
+    <string name="settings_title">AURA settings</string>
+
+    <!-- Home -->
+    <string name="search_hint">Search apps or the web</string>
+    <string name="search_google">Search “%1$s” on Google</string>
+    <string name="search_play_store">Play Store</string>
+    <string name="search_youtube">YouTube</string>
+    <string name="no_results">No apps match “%1$s”</string>
+    <string name="page_indicator">Page %1$d of %2$d</string>
+    <string name="default_prompt_title">Make AURA your home screen</string>
+    <string name="default_prompt_action">Set as default</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="home_empty_hint">Long-press an app in the drawer to add it here</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="loading_apps">Loading…</string>
+    <string name="folder_name_hint">Folder name</string>
     <string name="open_drawer">All apps</string>
 
-    <string name="pref_cat_home">Home screen</string>
-    <string name="pref_columns">Grid columns</string>
-    <string name="pref_labels">Show app names</string>
-    <string name="pref_dock">Show dock</string>
-    <string name="pref_clock">Show clock</string>
-    <string name="pref_cat_drawer">App drawer</string>
-    <string name="pref_keyboard">Open keyboard automatically</string>
-    <string name="pref_keyboard_sum">Start typing to search right after opening the drawer</string>
-    <string name="pref_cat_general">General</string>
-    <string name="pref_default">Set as default launcher</string>
-    <string name="pref_default_sum">Choose Pocket Launcher as your home app</string>
-    <string name="pref_reset">Reset layout</string>
-    <string name="pref_reset_sum">Clear home screen and dock</string>
-    <string name="reset_done">Layout reset</string>
+    <!-- App menu -->
+    <string name="add_to_home">Add to Home</string>
+    <string name="remove_from_home">Remove</string>
+    <string name="app_info">App info</string>
+    <string name="hide_app">Hide</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="cannot_open">This app can’t be opened</string>
+    <string name="home_full">No free space on Home</string>
+    <string name="added_to_home">Added to Home</string>
+    <string name="app_hidden">%1$s hidden. Show it again in Settings › Hidden apps</string>
+    <string name="undo">Undo</string>
+
+    <!-- Home menu -->
+    <string name="wallpaper">Wallpaper</string>
+    <string name="settings">Settings</string>
+    <string name="widgets">Widgets</string>
+
+    <!-- Settings -->
+    <string name="section_appearance">Appearance</string>
+    <string name="section_home">Home screen</string>
+    <string name="section_drawer">App drawer</string>
+    <string name="section_system">System</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Auto</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="accent">Accent colour</string>
+    <string name="icon_size">Icon size</string>
+    <string name="icon_size_value">%1$d%%</string>
+    <string name="home_columns">Columns</string>
+    <string name="home_rows">Rows</string>
+    <string name="drawer_columns">Columns</string>
+    <string name="home_labels">App names</string>
+    <string name="show_clock">Clock and date</string>
+    <string name="show_search">Search bar on home</string>
+    <string name="show_dock">Dock</string>
+    <string name="drawer_keyboard">Open keyboard with drawer</string>
+    <string name="drawer_keyboard_summary">Swiping up shows the keyboard right away</string>
+    <string name="hidden_apps">Hidden apps</string>
+    <string name="hidden_apps_summary">%1$d hidden · still found by search</string>
+    <string name="hidden_apps_summary_none">Keep apps out of the drawer</string>
+    <string name="hidden_apps_help">Hidden apps stay out of the app drawer but still appear when you search for them.</string>
+    <string name="hidden_apps_empty">No apps</string>
+    <string name="default_launcher">Default home app</string>
+    <string name="default_launcher_yes">AURA is your home app</string>
+    <string name="default_launcher_no">Tap to make AURA your home app</string>
+    <string name="backup">Back up layout and settings</string>
+    <string name="backup_summary">Save everything to a file</string>
+    <string name="restore">Restore from backup</string>
+    <string name="restore_summary">Replaces your current layout</string>
+    <string name="backup_done">Backup saved</string>
+    <string name="backup_failed">Backup failed</string>
+    <string name="restore_done">Layout restored</string>
+    <string name="restore_failed">This file isn’t an AURA backup</string>
+    <string name="version">Version %1$s</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+    <string name="accent_option">Accent %1$d</string>
+    <string name="section_glass">Glass</string>
+    <string name="blur_strength">Background blur</string>
+    <string name="blur_off">Off</string>
+    <string name="blur_summary">How strongly the wallpaper blurs behind the drawer, folders, menus and this screen.</string>
+    <string name="blur_unavailable">This phone cannot blur right now (needs Android 12 or later, and battery saver off). Panels use a denser tint instead.</string>
+    <string name="glass_transparency">Panel transparency</string>
+    <string name="glass_transparency_summary">How much of the wallpaper shows through panels, the dock and the search bar.</string>
+    <string name="hide_nav_bar">Hide navigation bar</string>
+    <string name="hide_nav_bar_summary">Swipe up from the bottom edge to show it again briefly. Works with button navigation.</string>
+    <string name="section_motion">Motion</string>
+    <string name="page_effect">Page transition</string>
+    <string name="effect_slide">Slide</string>
+    <string name="effect_zoom">Zoom</string>
+    <string name="effect_tilt">Tilt</string>
+    <string name="anim_speed">Animation speed</string>
+    <string name="speed_calm">Calm</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_snappy">Snappy</string>
+    <string name="haptics">Haptic feedback</string>
+    <string name="haptics_summary">A short vibration when you lift an icon or open a menu.</string>
+    <string name="show_indicator">Page dots</string>
+    <string name="show_indicator_summary">Show which home page you are on.</string>
+    <string name="wallpaper_scroll">Wallpaper follows pages</string>
+    <string name="wallpaper_scroll_summary">The wallpaper drifts slightly as you swipe between pages.</string>
+    <string name="drawer_labels">App names in drawer</string>
+    <string name="clock_picker_title">Choose a clock</string>
+    <string-array name="clock_styles">
+        <item>Classic</item>
+        <item>Thin centre</item>
+        <item>Stacked</item>
+        <item>Analog</item>
+        <item>Words</item>
+        <item>Flip cards</item>
+        <item>Pixel</item>
+        <item>Minute ring</item>
+        <item>Day progress</item>
+        <item>Calendar</item>
+        <item>Outline</item>
+        <item>Duo weight</item>
+        <item>Mini</item>
+        <item>Hour dots</item>
+        <item>Week strip</item>
+        <item>Day arc</item>
+        <item>Neon</item>
+        <item>Binary</item>
+    </string-array>
+    <string name="clock_size">Clock size %1$d%%</string>
+    <string name="gestures_title">Gesture navigation</string>
+    <string name="gestures_subtitle">Swipe from the edges instead of using buttons</string>
+    <string name="gesture_service_name">AURA gestures</string>
+    <string name="gesture_service_description">AURA uses Accessibility only to show thin touch areas on the screen edges and to press Back, Home, Recents and the other actions you choose. It does not read your screen, your typing or any data, and sends nothing.</string>
+    <string name="gesture_permission">Accessibility permission</string>
+    <string name="gesture_on">On</string>
+    <string name="gesture_off">Off. Tap to turn on</string>
+    <string name="gesture_open_settings">Open settings</string>
+    <string name="gesture_restricted">Switch is greyed out or blocked?</string>
+    <string name="gesture_restricted_summary">Open app info, then the menu at the top, then Allow restricted settings</string>
+    <string name="gesture_active">Gestures active</string>
+    <string name="gesture_active_summary">Turn off to remove the touch areas at once</string>
+    <string name="gesture_section_actions">What each swipe does</string>
+    <string name="gesture_section_areas">Touch areas</string>
+    <string name="gesture_section_buttons">Hide the three buttons (advanced)</string>
+    <string name="gesture_left">Left edge</string>
+    <string name="gesture_right">Right edge</string>
+    <string name="gesture_bottom">Bottom edge</string>
+    <string name="gesture_edge_width">Side width</string>
+    <string name="gesture_edge_height">Side height</string>
+    <string name="gesture_bottom_height">Bottom height</string>
+    <string name="gesture_distance">Swipe distance</string>
+    <string name="gesture_indicator">Bottom bar line</string>
+    <string name="gesture_landscape">Off in landscape (games, video)</string>
+    <string name="gesture_hide_buttons">Copy command to hide buttons</string>
+    <string name="gesture_show_buttons">Copy command to bring buttons back</string>
+    <string name="gesture_hide_warning">Turn on gestures and test them first. Without them you will have no way to navigate. To undo, run: %1$s</string>
+    <string name="gesture_copied">Command copied</string>
+    <string name="gesture_buttons_help">Run the command in an ADB shell on the phone, for example LADB with wireless debugging. It is a community method for Xiaomi phones and may not work on every version. Keep the restore command somewhere you can paste it from.</string>
+    <string-array name="gesture_names">
+        <item>Swipe in from a side</item>
+        <item>Swipe in from a side and hold</item>
+        <item>Swipe up</item>
+        <item>Swipe up and hold</item>
+        <item>Swipe left along the bottom</item>
+        <item>Swipe right along the bottom</item>
+    </string-array>
+    <string-array name="gesture_actions">
+        <item>Nothing</item>
+        <item>Back</item>
+        <item>Home</item>
+        <item>Recent apps</item>
+        <item>Notifications</item>
+        <item>Quick settings</item>
+        <item>Screenshot</item>
+        <item>Lock screen</item>
+        <item>Power menu</item>
+    </string-array>
+    <string name="gesture_auto_hide">Hide buttons automatically</string>
+    <string name="gesture_auto_hide_summary">Hidden while gestures work, shown again when they are off</string>
+    <string name="gesture_grant">One-time permission (ADB)</string>
+    <string name="gesture_granted">Granted</string>
+    <string name="gesture_not_granted">Not granted. Tap to copy the command</string>
+    <string name="gesture_grant_help">Run this once in an ADB shell (for example LADB), then reopen this screen:\n\n%1$s</string>
+    <string name="widget_search">Search widgets</string>
+    <string name="widget_size">%1$d × %2$d</string>
+    <string name="widget_remove">Remove</string>
+    <string name="widget_reconfigure">Settings</string>
+    <string name="widget_done">Done</string>
+    <string name="widget_unavailable">Widget unavailable</string>
+    <string name="widget_failed">This widget can’t be added</string>
+    <string name="widget_none">None of your apps offer widgets</string>
+    <string name="home_gestures">Home screen gestures</string>
+    <string name="home_gestures_summary">Double tap, swipes and pinch on empty space</string>
+    <string name="home_gestures_help">Gestures work on empty space only, so icons and widgets keep their own taps. Swipes that start in the system’s bottom gesture area are left to the system.</string>
+    <string name="home_gesture_needs_service">This needs AURA gestures (Accessibility) switched on</string>
+    <string name="gesture_turn_on">Turn on</string>
+    <string-array name="home_gesture_names">
+        <item>Swipe up</item>
+        <item>Swipe down</item>
+        <item>Double tap</item>
+        <item>Pinch</item>
+    </string-array>
+    <string-array name="home_actions">
+        <item>Nothing</item>
+        <item>All apps</item>
+        <item>Search</item>
+        <item>Notifications</item>
+        <item>Quick settings</item>
+        <item>Widgets</item>
+        <item>Wallpaper</item>
+        <item>AURA settings</item>
+        <item>Turn screen off</item>
+    </string-array>
+    <string name="icon_shape">Icon shape</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_soft">Soft</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_system">Original</string>
+    <string name="themed_icons">Themed icons</string>
+    <string name="themed_icons_summary">Every icon redrawn in one color set, on a soft gradient tile</string>
+    <string name="themed_icons_unavailable">Needs Android 13 or newer</string>
+    <string name="icon_pack">Icon pack</string>
+    <string name="icon_pack_none">System icons</string>
+    <string name="icon_pack_help">Packs installed from the Play Store appear here. Apps a pack doesn\'t cover keep their own icon in the chosen shape.</string>
+    <string name="icon_pack_get">Find icon packs on Play Store</string>
+    <string name="icon_pack_count">%1$d icons</string>
+    <string name="edit_icon">Edit icon &amp; name</string>
+    <string name="edit_icon_title">Icon &amp; name</string>
+    <string name="edit_icon_name">Name</string>
+    <string name="edit_icon_name_hint">Original: %1$s</string>
+    <string name="edit_icon_default">Default</string>
+    <string name="edit_icon_from_packs">Suggested</string>
+    <string name="edit_icon_browse">All icons in %1$s</string>
+    <string name="edit_icon_search">Search icons</string>
+    <string name="edit_icon_reset">Reset to original</string>
+    <string name="edit_icon_photo_failed">This photo can\'t be used as an icon</string>
+    <string name="edit_icon_gallery">Choose a photo from gallery</string>
+    <string name="edit_icon_no_packs">Install an icon pack to choose a different icon.</string>
+    <string name="edit_icon_save">Save</string>
+    <string name="effect_cube">Cube</string>
+    <string name="effect_flip">Flip</string>
+    <string name="effect_depth">Depth</string>
+    <string name="effect_fade">Fade</string>
+    <string name="effect_fan">Fan</string>
+    <string name="preview_icons_hint">Your apps, as they will look</string>
+    <string name="preview_play">Tap the preview to play the swipe</string>
+    <string name="icon_tint">Icon colors</string>
+    <string name="tint_accent">Accent</string>
+    <string name="tint_multi">Colorful</string>
+    <string name="tint_sea">Sea</string>
+    <string name="tint_dusk">Dusk</string>
+    <string name="tint_forest">Forest</string>
+    <string name="tint_lavender">Lavender</string>
+    <string name="tint_rose">Rose</string>
+    <string name="tint_mint">Mint</string>
+    <string name="tint_citrus">Citrus</string>
+    <string name="tint_coffee">Coffee</string>
+    <string name="tint_snow">Snow</string>
+    <string name="tint_night">Night</string>
+    <string name="tint_charcoal">Charcoal</string>
+    <string name="section_badges">Notification badges</string>
+    <string name="badges">Show badges</string>
+    <string name="badges_summary">A dot on apps that have new notifications. Only counts are read, never the content.</string>
+    <string name="badge_access">Notification access</string>
+    <string name="badge_access_on">Granted</string>
+    <string name="badge_access_off">Not granted. Tap to allow. If the switch is greyed out: App info › ⋮ › Allow restricted settings.</string>
+    <string name="badge_style">Badge style</string>
+    <string name="badge_dot">Dot</string>
+    <string name="badge_number">Number</string>
+    <string name="drawer_sort">Sort apps</string>
+    <string name="sort_az">A–Z</string>
+    <string name="sort_za">Z–A</string>
+    <string name="sort_newest">Newest</string>
+    <string name="page_appearance_summary">Theme, accent, icon shape, colors, icon packs</string>
+    <string name="page_glass_summary">Blur and transparency of panels</string>
+    <string name="page_motion_summary">Page swipe effect, speed, vibration</string>
+    <string name="page_home_summary">Grid, dock, gestures</string>
+    <string name="page_drawer_summary">Sort, columns, hidden apps</string>
+    <string name="page_badges_summary">Dots on apps with notifications</string>
+    <string name="page_system_summary">Gesture navigation, backup, restore</string>
+    <string name="clock_style">Clock style</string>
+    <string name="clock_size_title">Clock size</string>
+    <string name="section_clock">Clock</string>
+    <string name="page_clock_summary">Clock face, size, show or hide</string>
+    <string name="settings_search">Search settings</string>
+    <string name="settings_search_none">Nothing found</string>
+    <string name="blur_image">Blur from wallpaper image</string>
+    <string name="blur_image_summary">Use this if the panels are only see-through and never blurred. Needs a still wallpaper.</string>
+    <string name="blur_pick">Pick an image to blur</string>
+    <string name="blur_pick_picked">Using your picked image. Pick the same picture as your wallpaper.</string>
+    <string name="blur_pick_system">Using your wallpaper.</string>
+    <string name="blur_pick_failed">Could not read the wallpaper. Tap and pick your wallpaper image from the gallery.</string>
+    <string name="shortcut_added">Shortcut added to the home screen</string>
+    <string name="shortcut_failed">Could not add the shortcut</string>
+    <string name="blur_pick_colors">Using the colours of your wallpaper. Pick the wallpaper image for a closer match.</string>
+    <string name="blur_pick_stale">Your wallpaper changed. Using its colours for now; pick the new image to match it.</string>
+    <string name="wallpaper_change">Change wallpaper</string>
+    <string name="wallpaper_setting">Setting wallpaper…</string>
+    <string name="wallpaper_changed">Wallpaper changed; the blur follows it</string>
+    <string name="wallpaper_failed">Could not set the wallpaper</string>
+    <string name="wallpaper_more">More wallpapers (live, themes)</string>
+    <string name="clock_align">Clock position</string>
+    <string name="align_auto">Default</string>
+    <string name="align_left">Left</string>
+    <string name="align_center">Centre</string>
+    <string name="align_right">Right</string>
+    <string name="clock_position">Position from the top</string>
+    <string name="clock_position_summary">Moves the clock down; the icons make room.</string>
+    <string name="section_music">Music player</string>
+    <string name="page_music_summary">Player card on the home screen</string>
+    <string name="music_show">Show music player</string>
+    <string name="music_show_summary">Appears under the clock while a player is open. Needs notification access.</string>
+    <string name="music_place">Position</string>
+    <string name="place_top">Under clock</string>
+    <string name="place_bottom">Above dock</string>
+    <string name="music_style">Look</string>
+    <string name="music_pill">Pill</string>
+    <string name="music_slim">Slim</string>
+    <string name="music_card">Card</string>
+    <string name="music_wave">Wave</string>
+    <string name="music_bubble">Bubble</string>
+    <string name="music_demo_app">Music</string>
+    <string name="access_guide_title">Allow notification access</string>
+    <string name="access_guide_enable">Enable access</string>
+    <string name="music_square">Square</string>
+    <string name="music_circle">Circle</string>
+    <string name="music_disc">Record</string>
+    <string name="music_poster">Poster</string>
+    <string name="music_leaf">Leaf</string>
+    <string name="music_hex">Hexagon</string>
+    <string name="music_stack">Stack</string>
+    <string name="music_bar">Bar</string>
+    <string name="music_notch">Notch</string>
+    <string name="music_badge">Badge</string>
+    <string name="home_apps_add">Add</string>
+    <string name="home_apps_title">Apps on home screen</string>
+    <string name="home_apps_help">Tick the apps you want on the home screen. Untick to take one off. The app itself is not removed.</string>
+    <string name="wallpaper_screen_title">Change wallpaper</string>
+    <string name="wallpaper_pick_other">Change picture</string>
+    <string name="wallpaper_apply">Apply</string>
+    <string name="wallpaper_target_home">Home</string>
+    <string name="wallpaper_target_lock">Lock screen</string>
+    <string name="wallpaper_target_both">Both</string>
+    <string name="wallpaper_loading">Opening picture…</string>
+    <string name="wallpaper_applying">Applying wallpaper…</string>
+    <string name="place_free">Free</string>
+    <string name="music_free_hint">Free: the player acts like a widget on the home screen. Long-press it to move, resize or remove.</string>
+    <string name="align_free">Free</string>
+    <string name="clock_free_hint">Free: the clock acts like a widget on the home screen. Long-press it to move, resize or remove.</string>
+    <string name="music_picker_title">Choose player look</string>
+    <string name="music_move_resize">Move or resize</string>
+    <string name="music_hides_clock">Clock yields to music</string>
+    <string name="music_hides_clock_summary">While a song plays the clock hides, so the top stays uncrowded</string>
+    <string name="keep_game_icons">Keep game icons original</string>
+    <string name="keep_game_icons_summary">Games are not reshaped or recoloured, so their artwork stays intact</string>
+    <string name="tint_custom">Custom colour</string>
+    <string name="icon_custom_title">Your own icon colour</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_richness">Richness</string>
+    <string name="color_brightness">Brightness</string>
+    <string name="permission_step_of">Step %1$d of %2$d</string>
+    <string name="permission_next">Next</string>
+    <string name="permission_back">Back</string>
+    <string name="permission_skip">Skip to the end</string>
+    <string name="permission_close">Close</string>
+    <string name="permission_done">Permission is on</string>
+    <string name="access_step1_title">Open App info</string>
+    <string name="access_step1_body">Android blocks this permission for apps installed from outside Play Store. Tap the button to open AURA\'s App info, then come back here.</string>
+    <string name="access_step1_button">Open App info</string>
+    <string name="access_step2_title">Allow restricted settings</string>
+    <string name="access_step2_body">In App info, tap ⋮ (three dots) at the top right, then “Allow restricted settings”. If the menu is not there, it is already open; just continue.</string>
+    <string name="access_step3_title">Enable access</string>
+    <string name="access_step3_body">Tap “Enable access”, then switch AURA on in the list. This guide closes by itself once the permission is on.</string>
+    <string name="nav_always">Keep hidden</string>
+    <string name="nav_always_summary">The buttons vanish again at once even after a swipe from the bottom. Recent apps cannot be opened from home.</string>
+    <string name="nav_phone_hint">Note: some phones (several Xiaomi/HyperOS) do not let a home app hide the buttons. If they stay, open the phone Settings → Full screen and choose full-screen gestures.</string>
+    <string name="nav_warn_title">The navigation buttons will not hide</string>
+    <string name="nav_warn_body">This phone does not let a home app hide the buttons. The sure way: open phone Settings → Full screen, then choose full-screen gestures. Back on the home screen, the buttons are gone.</string>
+    <string name="nav_warn_open">Open phone Settings</string>
+    <string name="theme_template_title">Ready-made themes</string>
+    <string name="theme_template_sub">Wallpaper, colours and home layout in one tap</string>
+    <string name="theme_template_summary">Pick a wallpaper; colours and home follow</string>
+    <string name="theme_arrange">Fill home with key apps</string>
+    <string name="theme_arrange_summary">Gmail, WhatsApp, Instagram, Maps, Play Store and others that are installed. The current home layout is replaced.</string>
+    <string name="theme_street">Morning street</string>
+    <string name="theme_cat_wall">Cat on the wall</string>
+    <string name="theme_porch">Shady porch</string>
+    <string name="theme_field">Yellow field</string>
+    <string name="theme_confirm_title">Apply \"%1$s\"?</string>
+    <string name="theme_compact">Compact setup</string>
+    <string name="theme_compact_summary">4 columns × 6 rows in portrait, smallest clock and icons. Always on when the home is filled.</string>
+    <string name="theme_confirm_visual">Changes the home and lock wallpaper and the accent colour.</string>
+    <string name="theme_confirm_compact">Sets portrait to 4 columns × 6 rows with the smallest clock and icons.</string>
+    <string name="theme_confirm_arrange">REPLACES the home layout with key apps. The old layout cannot be restored unless you have a backup.</string>
+    <string name="theme_apply">Apply</string>
+    <string name="theme_applying">Applying theme…</string>
+    <string name="theme_done">Theme applied</string>
+    <string name="theme_failed">The theme could not be applied. Try again.</string>
+    <string name="show_calendar">Month calendar</string>
+    <string name="show_calendar_summary">A minimal calendar on home. Hold to move or resize; tap to open the calendar app.</string>
+    <string name="folder_style_menu">Inside the folder</string>
+    <string name="folder_look_menu">Folder on home</string>
+    <string name="folder_look_title">Folder on home</string>
+    <string name="look_tile">Tile</string>
+    <string name="look_circle">Circle</string>
+    <string name="look_outline">Outline</string>
+    <string name="look_bare">No backdrop</string>
+    <string name="look_stack">Stacked</string>
+    <string name="folder_picker_title">Inside the folder</string>
+    <string name="folder_card">Card</string>
+    <string name="folder_sheet">Bottom sheet</string>
+    <string name="folder_float">Floating</string>
+    <string name="folder_wide">Wide</string>
+    <string name="folder_columns">Columns</string>
+    <string name="folder_columns_auto">Auto</string>
+    <string name="section_widgets">Widgets</string>
+    <string name="page_widgets_summary">Clock, music, calendar</string>
+    <string name="widgets_hint">Add a widget: hold an empty spot on the home screen, then Widgets. Hold any widget to move it, resize it, change its look or remove it.</string>
+    <string name="own_clock">Clock</string>
+    <string name="own_music">Music</string>
+    <string name="own_calendar">Calendar</string>
+    <string name="on_home">On the home screen</string>
+    <string name="music_on_home_summary">Shows the song that is playing; dimmed while nothing plays</string>
+    <string name="widget_style">Look</string>
+    <string name="widget_on_home">Already on the home screen</string>
+    <string name="accent_auto">Colour from wallpaper</string>
+    <string name="accent_auto_summary">The accent follows the main colour of your wallpaper</string>
+    <string name="drawer_suggest">Most used</string>
+    <string name="drawer_suggest_summary">A row of the apps you open most, at the top of the drawer</string>
+    <string name="calc_copied">Copied %1$s</string>
+    <string name="sys_open">Open %1$s settings</string>
+    <string name="sys_wifi">Wi‑Fi</string>
+    <string name="sys_bluetooth">Bluetooth</string>
+    <string name="sys_data">mobile data</string>
+    <string name="sys_hotspot">hotspot</string>
+    <string name="sys_battery">battery</string>
+    <string name="sys_display">display</string>
+    <string name="sys_sound">sound</string>
+    <string name="sys_apps">apps</string>
+    <string name="sys_storage">storage</string>
+    <string name="sys_location">location</string>
+    <string name="sys_security">security</string>
+    <string name="sys_date">date and time</string>
+    <string name="sys_language">language</string>
+    <string name="sys_notifications">notification</string>
+    <string name="sys_airplane">airplane mode</string>
+    <string name="sys_nfc">NFC</string>
+    <string name="sys_accessibility">accessibility</string>
+    <string name="sys_developer">developer</string>
+    <string name="cat_all">All</string>
+    <string name="cat_game">Games</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_media">Media</string>
+    <string name="cat_photo">Photos</string>
+    <string name="cat_productivity">Productivity</string>
+    <string name="cat_info">News &amp; maps</string>
+    <string name="cat_other">Other</string>
+    <string name="cat_folder_ask">Make a home folder from “%1$s”?</string>
+    <string name="cat_folder_done">Folder “%1$s” added to home</string>
+    <string name="cat_hint">Hold a category to turn it into a folder on home</string>
+    <string name="cat_folder_make">Make folder</string>
+    <string name="restore_report">Restored: %1$d apps, %2$d folders, %3$d widgets</string>
+    <string name="restore_missing">%1$d apps are not installed on this phone and were left out</string>
+    <string name="restore_lost_widgets">%1$d widgets from other apps could not come back; add them again from Widgets</string>
+    <string name="restore_landscape">Landscape home restored too</string>
+    <string name="locked_apps">Locked apps</string>
+    <string name="locked_apps_help">Ticked apps ask for your screen lock (PIN, pattern or fingerprint) before they open from AURA. Opening them another way (recent apps, notifications) is not locked.</string>
+    <string name="locked_apps_summary_none">No app locked</string>
+    <string name="locked_apps_summary">%1$d locked</string>
+    <string name="lock_title">Unlock %1$s</string>
+    <string name="lock_no_screen_lock">Set a screen lock in Android settings to use app lock</string>
+    <string name="hidden_out_of_search">Hide from search too</string>
+    <string name="hidden_out_of_search_summary">Hidden apps do not appear when searching</string>
+    <string name="agenda_allow">Show calendar events</string>
+    <string name="agenda_open">Open calendar</string>
+    <string name="agenda_empty">No events in the next 14 days</string>
+    <string name="agenda_all_day">All day</string>
+    <string name="perm_denied">Permission not given. You can allow it in Android settings.</string>
+    <string name="own_weather">Weather</string>
+    <string name="weather_need_location">Weather
+Tap to allow location</string>
+    <string name="weather_loading">Weather
+Loading…</string>
+    <string name="weather_unavailable">Weather
+No data yet. Tap to retry</string>
+    <string name="sky_clear">Clear</string>
+    <string name="sky_partly">Partly cloudy</string>
+    <string name="sky_cloudy">Cloudy</string>
+    <string name="sky_fog">Fog</string>
+    <string name="sky_drizzle">Drizzle</string>
+    <string name="sky_rain">Rain</string>
+    <string name="sky_snow">Snow</string>
+    <string name="sky_storm">Thunderstorm</string>
+    <string name="weather_source">Weather data: Open-Meteo (free). Only your rough location is sent.</string>
+    <string name="weather_fahrenheit">Use Fahrenheit</string>
+    <string name="weather_location_off">Turn on location to get the weather here</string>
+    <string name="agenda_allow_summary">Dots on days with events; tap the calendar to see what is coming</string>
+    <string name="search_contacts">Search contacts</string>
+    <string name="search_contacts_summary">Contacts appear in search results</string>
+    <string name="usage_title">App usage</string>
+    <string name="usage_summary">Which apps you use most, today and this week</string>
+    <string name="usage_grant">Allow usage access</string>
+    <string name="usage_grant_summary">Android only shares screen time after you switch on usage access for AURA</string>
+    <string name="usage_today">Today</string>
+    <string name="usage_week">Last 7 days</string>
+    <string name="usage_none">Nothing recorded yet</string>
+    <string name="usage_hm">%1$d h %2$d min</string>
+    <string name="usage_m">%1$d min</string>
+    <string name="screen_lock_explain">AURA only asks for the right to turn the screen off. It cannot see or change anything else on the phone. To uninstall AURA later, switch this off first in Settings > Device admin apps.</string>
+    <string name="orient_auto">Follow phone</string>
+    <string name="orient_portrait">Portrait only</string>
+    <string name="orient_landscape">Landscape only</string>
+    <string name="rotate_home">Screen orientation</string>
+    <string name="rotate_home_summary">Follow the phone\'s rotation so home and drawer work in landscape. Portrait and landscape keep their own layout, icon size, labels, and columns; the settings you change apply to the orientation you are in.</string>
+    <string name="wallpaper_rotate">Rotate</string>
+    <string name="wallpaper_flip">Flip</string>
+    <string name="wallpaper_reset">Reset</string>
+    <string name="wallpaper_tilt">Tilt</string>
+    <string name="wallpaper_portrait">Portrait</string>
+    <string name="wallpaper_landscape">Landscape</string>
+    <string name="wallpaper_land_auto">Landscape auto</string>
+    <string name="wallpaper_land_turn">Turn portrait</string>
+    <string name="wallpaper_land_own">Set myself</string>
+    <string name="folder_size_menu">Folder size</string>
+    <string name="folder_size_title">Folder</string>
+    <string name="folder_size_label">Size</string>
+    <string name="folder_size_regular">Regular</string>
+    <string name="folder_size_large">Enlarged</string>
+    <string name="folder_size_xxl">XXL</string>
+    <string name="folder_size_moved">No room on this page, the folder moved to a free spot</string>
+    <string name="tilt_wallpaper">Tilt wallpaper</string>
+    <string name="tilt_wallpaper_summary">The wallpaper changes as you turn the phone. Pick 2 to 4 pictures of the same scene.</string>
+    <string name="tilt_slot_left">Picture: phone turned left</string>
+    <string name="tilt_slot_mid">Picture: phone held straight</string>
+    <string name="tilt_slot_right">Picture: phone turned right</string>
+    <string name="tilt_slot_empty">Not chosen</string>
+    <string name="tilt_slot_set">Chosen. Hold to remove</string>
+    <string name="tilt_range">Turn needed</string>
+    <string name="tilt_range_summary">How far to turn the phone for a full change of picture.</string>
+    <string name="tilt_degrees">%1$d°</string>
+    <string name="tilt_parallax">Depth shift</string>
+    <string name="tilt_parallax_summary">The picture also slides slightly as you turn.</string>
+    <string name="tilt_slot_2">Picture 2</string>
+    <string name="tilt_slot_3">Picture 3</string>
+    <string name="tilt_slats">Slat effect</string>
+    <string name="tilt_slats_summary">Pictures change as vertical slats that flip one after another. Off: a soft cross-fade.</string>
+    <string name="tilt_invert">Swap left and right</string>
+    <string name="tilt_invert_summary">Turn on if the pictures change the wrong way round.</string>
+    <string name="tilt_footnote">Uses the motion sensor. For the best effect fill all four pictures. Pictures are cropped to your screen and kept inside AURA. While the drawer or a folder is open the wallpaper dims instead of blurring.</string>
+    <string name="tilt_failed">That picture could not be used</string>
 </resources>
