@@ -1,36 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Only usable after the owner grants it from ADB; hides the buttons in gesture mode. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Swipe down on home pulls down the notification shade. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
-    <!-- Android 11+: agar daftar aplikasi yang bisa dibuka terlihat -->
+    <!-- Lets the long-press menu open the system uninstall dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Optional, each asked only when the matching feature is switched on:
+         events in the calendar widget, contacts in search, the weather widget, the usage page. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Android 11+ package visibility: launchable apps, plus the intents used to pick
+         sensible default apps for the dock on first run. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <!-- Icon packs (ADW, Nova, Apex, Go, Lawnchair formats). -->
+        <intent>
+            <action android:name="org.adw.launcher.THEMES" />
+        </intent>
+        <intent>
+            <action android:name="com.novalauncher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="com.gau.go.launcherex.theme" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="com.anddoes.launcher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="com.teslacoilsw.launcher.THEME" />
+        </intent>
     </queries>
 
     <application
-        android:allowBackup="true"
+        android:name=".AuraApp"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Launcher.Settings">
+        android:largeHeap="false"
+        android:theme="@style/Theme.Aura.Settings">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.LauncherActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:stateNotNeeded="true"
             android:clearTaskOnLaunch="true"
             android:excludeFromRecents="true"
             android:resumeWhilePausing="true"
+            android:taskAffinity=""
+            android:screenOrientation="user"
             android:windowSoftInputMode="adjustResize|stateHidden"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.Launcher.Home">
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection"
+            android:theme="@style/Theme.Aura.Home">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
@@ -39,9 +91,102 @@
             </intent-filter>
         </activity>
 
+        <!-- "Add to home screen" requests from other apps (Android 8+). -->
         <activity
-            android:name=".SettingsActivity"
+            android:name=".ui.PinShortcutActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.WallpaperSetActivity"
             android:exported="false"
-            android:label="@string/settings" />
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <activity
+            android:name=".ui.ThemeTemplateActivity"
+            android:exported="false"
+            android:label="@string/theme_template_title"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.HomeAppsActivity"
+            android:exported="false"
+            android:label="@string/home_apps_title"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="true"
+            android:label="@string/settings_title"
+            android:taskAffinity="io.github.potato573.aura.settings">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Notification badges: only which apps have notifications, never their content. -->
+        <receiver
+            android:name=".data.ScreenLockAdmin"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".badge.BadgeService"
+            android:exported="false"
+            android:label="@string/badges"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".ui.IconPackActivity"
+            android:exported="false"
+            android:label="@string/icon_pack"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.IconEditActivity"
+            android:exported="false"
+            android:label="@string/edit_icon_title"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.HiddenAppsActivity"
+            android:exported="false"
+            android:label="@string/hidden_apps"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.UsageActivity"
+            android:exported="false"
+            android:label="@string/usage_title"
+            android:taskAffinity="io.github.potato573.aura.settings" />
+
+        <activity
+            android:name=".ui.HomeGestureActivity"
+            android:exported="false"
+            android:label="@string/home_gestures"
+            android:taskAffinity="io.github.potato573.aura.settings" />
     </application>
 </manifest>
