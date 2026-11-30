@@ -111,7 +111,9 @@ class LauncherSmokeTest {
     fun layoutSurvivesProcessRestart() {
         val launcher = Robolectric.buildActivity(LauncherActivity::class.java).setup().get()
         val app = AuraApp.of(launcher)
-        val key = ComponentKey("com.example", "com.example.Main")
+        // The app's own package is installed, so the one-time cleanup of uninstalled apps (which
+        // runs whenever the app list finishes loading, at an unpredictable moment) cannot drop it.
+        val key = ComponentKey(launcher.packageName, launcher.packageName + ".FakeMain")
         app.layoutStore.update { it.addApp(key, 4, 4) }
         app.layoutStore.flush()
         settle()

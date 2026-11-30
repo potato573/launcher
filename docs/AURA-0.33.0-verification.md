@@ -15,6 +15,8 @@
 
 **CI log (second run):** 128 tests ran, 126 passed. The 2 failures (`BadgesTest.iconThemeIdsResolve`, `LauncherSmokeTest.holdingTheClockPicksAnotherStyle`) were stale tests from 0.32.1, unrelated to this work; both are fixed. None of the new backup, restore, token or theme tests failed.
 
+**CI log (third run):** 127 of 128 passed. The one failure (`LauncherSmokeTest.layoutSurvivesProcessRestart`) is a race that already existed in 0.32.1 and passed in the second run: the test saved an app of an uninstalled package and `AuraApp.pruneOnce` removed it if the app list loaded after the save. Fixed in the test (it now uses an installed package). Lint and the APK builds still had not run.
+
 "Not run" means no Gradle, build, lint or test was executed for these changes; they were checked by reading the code only. Nothing here may be called passing until the commands in section 2 succeed.
 
 ## 2. Commands

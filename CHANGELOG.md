@@ -19,6 +19,8 @@
 ### Tests fixed
 - `BadgesTest.iconThemeIdsResolve` and `LauncherSmokeTest.holdingTheClockPicksAnotherStyle` were already out of date in 0.32.1 (the custom icon theme has no preset; the clock picker has 18 styles, not 10). They now follow the code.
 
+- `LauncherSmokeTest.layoutSurvivesProcessRestart` was flaky since 0.32.1: it saved an app from a package that is not installed, and the launcher's one-time cleanup of uninstalled apps removed it whenever the app list loaded after the save. It now uses the app's own (installed) package.
+
 ### CI
 - Gradle steps retry only when a dependency download fails (rate limit, timeout); a compile error or failing test fails at once.
 
