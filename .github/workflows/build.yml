@@ -27,6 +27,12 @@ jobs:
       - name: Lint
         run: .github/gradle-retry.sh lintDebug
 
+      - name: Show every lint error
+        if: failure()
+        run: |
+          f=app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if [ -f "$f" ]; then grep -B1 -A4 "Error:" "$f" | head -300; else echo "no lint text report"; fi
+
       - name: Build debug and release APKs
         run: .github/gradle-retry.sh assembleDebug assembleRelease --stacktrace
 
@@ -37,6 +43,7 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/reports/lint-results-debug.html
+            app/stdout
 
       - uses: actions/upload-artifact@v4
         with:

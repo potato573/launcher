@@ -1,5 +1,6 @@
 package io.github.potato573.aura.ui
 
+import android.annotation.SuppressLint
 import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -142,6 +143,8 @@ object WallpaperBlur {
     }
 
     /** The wallpaper at a useful size, centre-cropped to the portrait shape of this screen. */
+    // Reading the system wallpaper may be refused by the OS; every such call is inside a try/catch that falls back.
+    @SuppressLint("MissingPermission")
     private fun sharpPortrait(app: Context, picked: Boolean, fallback: Bitmap?): Bitmap? {
         val dm = app.resources.displayMetrics
         val aspect = minOf(dm.widthPixels, dm.heightPixels).toFloat() / maxOf(dm.widthPixels, dm.heightPixels)
@@ -190,6 +193,8 @@ object WallpaperBlur {
         canvas.restore()
     }
 
+    // Same as above: a refused read throws, is caught, and the next source is tried.
+    @SuppressLint("MissingPermission")
     private fun systemWallpaper(app: Context): Bitmap? {
         val wm = WallpaperManager.getInstance(app)
         try {

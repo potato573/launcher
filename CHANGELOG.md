@@ -21,7 +21,10 @@
 
 - `LauncherSmokeTest.layoutSurvivesProcessRestart` was flaky since 0.32.1: it saved an app from a package that is not installed, and the launcher's one-time cleanup of uninstalled apps removed it whenever the app list loaded after the save. It now uses the app's own (installed) package.
 
+- Lint: three `MissingPermission` errors in `WallpaperBlur` (reading the system wallpaper) were reported by the CI lint, which is newer than the one used for the old report. The reads were already inside `try/catch (Throwable)` with fallbacks, so the two functions are annotated `@SuppressLint("MissingPermission")` with a comment saying why. No behaviour change.
+
 ### CI
+- When lint fails, the workflow now prints every lint error in the log and uploads `app/stdout` with the reports.
 - Gradle steps retry only when a dependency download fails (rate limit, timeout); a compile error or failing test fails at once.
 
 ### Added
