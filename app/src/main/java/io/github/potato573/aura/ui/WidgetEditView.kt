@@ -116,7 +116,7 @@ class WidgetEditView(
 
     private val bar = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
-        background = roundRect(palette.glassPanel, dp(22f), palette.glassStroke, dp(1))
+        background = roundRect(palette.glassPanel, dp(Radius.CARD_F), palette.glassStroke, dp(1))
         setPadding(dp(4), dp(4), dp(4), dp(4))
         elevation = dp(2f)
     }
@@ -221,7 +221,7 @@ class WidgetEditView(
     }
 
     override fun onDraw(canvas: Canvas) {
-        val r = dp(22f)
+        val r = dp(Radius.CARD_F)
         val area = if (mode == Mode.NONE) frame else target
         val color = if (targetOk) palette.accent else DesignTokens.DANGER
         fill.color = Palette.withAlpha(color, if (mode == Mode.NONE) 0.10f else 0.22f)

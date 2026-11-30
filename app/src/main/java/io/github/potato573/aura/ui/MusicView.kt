@@ -416,7 +416,7 @@ class MusicView(context: Context, private val live: Boolean, private val embedde
         glassRound(c, 0f, 0f, w, h, dp(32f))
         val pad = dp(14f)
         val art = h - 2 * pad
-        artRound(c, t, pad, pad, art, dp(22f))
+        artRound(c, t, pad, pad, art, dp(Radius.CARD_F))
         val tx = pad + art + dp(16f)
         val cy = h / 2f
         val tw = w - tx - dp(64f)
@@ -578,7 +578,7 @@ class MusicView(context: Context, private val live: Boolean, private val embedde
 
     /** Cover with two cards peeking out behind it, like a pile of records. */
     private fun drawStack(c: Canvas, t: MediaState.Track, w: Float, h: Float) {
-        glassRound(c, 0f, 0f, w, h, dp(26f))
+        glassRound(c, 0f, 0f, w, h, dp(Radius.SHEET_F))
         val pad = dp(14f)
         val art = dp(62f)
         val y = (h - art) / 2f

@@ -145,7 +145,7 @@ class SettingsUi(private val activity: Activity, val palette: Palette) {
     fun section(text: CharSequence) = TextView(activity).apply {
         this.text = text
         setTextColor(palette.accentOnSurface)
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.BODY)
         typeface = Fonts.sans(600)
         setPadding(dp(32), dp(28), dp(32), dp(10))
     }
@@ -154,7 +154,7 @@ class SettingsUi(private val activity: Activity, val palette: Palette) {
     fun group(parent: LinearLayout): LinearLayout {
         val card = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            background = roundRect(palette.glassPanel, dp(26f), palette.glassStroke, dp(1))
+            background = roundRect(palette.glassPanel, dp(Radius.SHEET_F), palette.glassStroke, dp(1))
             clipToOutline = true
             setPadding(0, dp(4), 0, dp(4))
         }
@@ -170,7 +170,7 @@ class SettingsUi(private val activity: Activity, val palette: Palette) {
     private fun texts(title: CharSequence, summary: CharSequence?): Pair<LinearLayout, TextView> {
         val summaryView = TextView(activity).apply {
             setTextColor(palette.textSecondary)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.BODY)
             typeface = Fonts.sans(400)
             this.text = summary
             visibility = if (summary.isNullOrEmpty()) View.GONE else View.VISIBLE
@@ -298,7 +298,7 @@ class SettingsUi(private val activity: Activity, val palette: Palette) {
             setImageResource(icon)
             setColorFilter(palette.textPrimary)
             scaleType = ImageView.ScaleType.CENTER
-            background = RippleDrawable(ColorStateList.valueOf(palette.pressed), roundRect(palette.field, dp(18f)), null)
+            background = RippleDrawable(ColorStateList.valueOf(palette.pressed), roundRect(palette.field, dp(Radius.CONTROL_F)), null)
             contentDescription = activity.getString(desc)
             setOnClickListener {
                 val next = (current + delta).coerceIn(min, max)
@@ -392,14 +392,14 @@ class SettingsUi(private val activity: Activity, val palette: Palette) {
         box.addView(texts(title, null).first)
         val group = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
-            background = roundRect(palette.field, dp(22f))
+            background = roundRect(palette.field, dp(Radius.CARD_F))
             setPadding(dp(4), dp(4), dp(4), dp(4))
         }
         val views = ArrayList<TextView>()
         fun style(i: Int, sel: Int) {
             val v = views[i]
             val on = i == sel
-            v.background = if (on) roundRect(palette.surfaceRaised, dp(18f)) else null
+            v.background = if (on) roundRect(palette.surfaceRaised, dp(Radius.CONTROL_F)) else null
             v.elevation = if (on) dp(1f) else 0f
             v.setTextColor(if (on) palette.textPrimary else palette.textSecondary)
             v.isSelected = on

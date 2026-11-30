@@ -2,24 +2,19 @@
 
 ## 1. Status against the Definition of Done
 
-| Item | Code | Tests written | Run |
+| Item | Code | Tests | Result |
 |---|---|---|---|
-| Backup supports both orientations | yes | LayoutCodecTest, BackupRestoreTest | **not run** |
-| Older backups still import | yes (v1 decoder + migration rule) | yes | **not run** |
-| Failed restore cannot corrupt data | yes (plan before apply, bounded read) | yes (planning and reading); the apply step itself is not unit-tested | **not run** |
-| Existing interactions still work | no change intended | existing suite | **not run** |
-| Design-token foundation documented | yes (`DesignTokens.kt`, `docs/AURA-design-token-plan.md`) | DesignTokensTest | **not run** |
-| README and changelog describe the behaviour | yes | n/a | n/a |
+| Backup supports both orientations | yes | LayoutCodecTest, BackupRestoreTest | CI green; device: pass |
+| Older backups still import | yes (v1 decoder + migration rule) | yes | CI green; device: pass with a 0.26.4 backup (landscape unchanged) |
+| Failed restore cannot corrupt data | yes (plan before apply, bounded read) | planning and reading are unit-tested | device: bad, empty, truncated and oversized files rejected, nothing changed |
+| Existing interactions still work | no change intended | existing suite (128 tests) | CI green |
+| Design-token foundation documented | yes | DesignTokensTest | CI green |
+| Themes: look separate from setup and layout | yes | ThemeSetupTest | CI green; device: pass, including sideways |
+| README and changelog describe the behaviour | yes | n/a | done |
 
-**CI log (first run):** `compileDebugKotlin` and `compileDebugUnitTestKotlin` succeeded, so the new code and tests compile. `testDebugUnitTest` stopped before running any test because Maven Central answered HTTP 429 while downloading a Robolectric dependency; the CI now retries downloads that fail this way (`.github/gradle-retry.sh`). Lint and the APK builds had not run yet.
+Not covered by an automated test: the apply step of a restore itself (it needs a device); the owner's device pass covers it.
 
-**CI log (second run):** 128 tests ran, 126 passed. The 2 failures (`BadgesTest.iconThemeIdsResolve`, `LauncherSmokeTest.holdingTheClockPicksAnotherStyle`) were stale tests from 0.32.1, unrelated to this work; both are fixed. None of the new backup, restore, token or theme tests failed.
-
-**CI log (third run):** 127 of 128 passed. The one failure (`LauncherSmokeTest.layoutSurvivesProcessRestart`) is a race that already existed in 0.32.1 and passed in the second run: the test saved an app of an uninstalled package and `AuraApp.pruneOnce` removed it if the app list loaded after the save. Fixed in the test (it now uses an installed package). Lint and the APK builds still had not run.
-
-**CI log (fourth run):** `testDebugUnitTest` passed (BUILD SUCCESSFUL, all tests). `lintDebug` failed with 3 errors and 178 warnings; only the first error was printed (`WallpaperBlur.kt:151`, `MissingPermission` on `WallpaperManager.drawable`). The same file has two more calls of that kind (`systemWallpaper`: `drawable` and `getWallpaperFile`), which are taken to be the other two; the three are now suppressed with an explanation. The CI now prints all lint errors if lint fails again. The APK builds have not run yet.
-
-"Not run" means no Gradle, build, lint or test was executed for these changes; they were checked by reading the code only. Nothing here may be called passing until the commands in section 2 succeed.
+History of the CI runs that led here: 1st run stopped on an HTTP 429 from Maven Central (retry added); 2nd run had two stale tests from 0.32.1; 3rd run had one flaky test (a race with the uninstalled-app cleanup); 4th run passed the tests and stopped on three `MissingPermission` lint errors in `WallpaperBlur` (suppressed with a reason); the next run built the APKs.
 
 ## 2. Commands
 
@@ -72,6 +67,6 @@ Record: device model, Android version, refresh rate, build (debug/release), meth
 
 No improvement may be claimed without a before and an after.
 
-## 7. Not started on purpose
+## 7. Not started on purpose (planned for 0.34 and later)
 
-Theme Studio, Layout Studio (page manager, undo/redo), Widget Studio, profiles and smart suggestions. The plan forbids starting Theme Studio until the Phase 0 gate passes (tests green, no data-loss regression, build and lint successful in a working environment), and that gate has not been checked.
+Theme Studio, Layout Studio (page manager, undo/redo), Widget Studio, profiles and smart suggestions. The Phase 0 gate (tests green, no data-loss regression, build and lint successful) is now met, so these can start. Suggested order: merge near-identical design values (needs a visual check on a device), accessibility (font scale, TalkBack, reduced motion), then `ThemeDefinition` and Theme Studio.

@@ -31,4 +31,10 @@ class DesignTokensTest {
         assertEquals(type.sorted().distinct(), type)
         assertTrue(Radius.CONTROL < Radius.CARD && Radius.CARD < Radius.SHEET)
     }
+
+    @Test fun floatRadiiMatchTheIntRadii() {
+        assertEquals(Radius.CONTROL.toFloat(), Radius.CONTROL_F, 0f)
+        assertEquals(Radius.CARD.toFloat(), Radius.CARD_F, 0f)
+        assertEquals(Radius.SHEET.toFloat(), Radius.SHEET_F, 0f)
+    }
 }

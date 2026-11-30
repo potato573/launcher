@@ -187,14 +187,14 @@ class DrawerView(context: Context, private val icons: IconCache) : FrameLayout(c
             val on = c == category
             catChips.addView(TextView(context).apply {
                 text = context.getString(c.label)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.BODY)
                 typeface = Fonts.sans(if (on) 650 else 500)
                 gravity = Gravity.CENTER
                 setPadding(dp(16), 0, dp(16), 0)
                 setTextColor(if (on) 0xFFFFFFFF.toInt() else p.textPrimary)
                 background = android.graphics.drawable.RippleDrawable(
                     android.content.res.ColorStateList.valueOf(p.pressed),
-                    roundRect(if (on) p.accentOnSurface else p.accentSoft, dp(18f)), null,
+                    roundRect(if (on) p.accentOnSurface else p.accentSoft, dp(Radius.CONTROL_F)), null,
                 )
                 setOnClickListener {
                     if (category != c) {
@@ -279,7 +279,7 @@ class DrawerView(context: Context, private val icons: IconCache) : FrameLayout(c
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 34f)
         typeface = Fonts.sans(650)
         setTextColor(0xFFFFFFFF.toInt())
-        background = io.github.potato573.aura.util.roundRect(0xB3000000.toInt(), dp(22f))
+        background = io.github.potato573.aura.util.roundRect(0xB3000000.toInt(), dp(Radius.CARD_F))
         visibility = GONE
     }
 
@@ -630,7 +630,7 @@ class DrawerView(context: Context, private val icons: IconCache) : FrameLayout(c
         suggestTitle.setTextColor(p.textSecondary)
         rebuildCategories()
         suggestDivider.background = roundRect((p.textSecondary and 0x00FFFFFF) or 0x55000000, dp(1f))
-        calcRow.background = roundRect(p.accentSoft, dp(26f))
+        calcRow.background = roundRect(p.accentSoft, dp(Radius.SHEET_F))
         calcRow.setTextColor(p.textPrimary)
         alphaIndex.color = p.textSecondary
         search.setTextColor(p.textPrimary)

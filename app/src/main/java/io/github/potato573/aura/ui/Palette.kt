@@ -39,6 +39,9 @@ class Palette private constructor(
     /** Identifies everything that changes how screens are drawn. */
     val key: String = "$isDark/$accent/$opacity/$blur"
 
+    /** Fill of floating menus: always a dark card with white text, in light mode too. */
+    val menuFill: Int = if (isDark) 0xFF1E2025.toInt() else 0xFF2A2D33.toInt()
+
     val surface: Int = if (isDark) 0xFF1B1C20.toInt() else 0xFFFFFFFF.toInt()
     val surfaceRaised: Int = if (isDark) 0xFF24262B.toInt() else 0xFFFFFFFF.toInt()
     /** Controls on glass (search field, steppers): a translucent tile, like the system shade. */

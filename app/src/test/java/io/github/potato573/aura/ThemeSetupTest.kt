@@ -31,6 +31,11 @@ class ThemeSetupTest {
         assertEquals(110, s.portraitIconScale)
     }
 
+    @Test fun customIconColourDefaultIsUnchanged() {
+        assertEquals(0xFF3D6BE0.toInt(), Settings.DEFAULT_ICON_CUSTOM)
+        assertEquals(Settings.DEFAULT_ICON_CUSTOM, app.settings.iconCustomColor)
+    }
+
     @Test fun compactSetupSetsPortraitValues() {
         app.applyCompactSetup()
         assertEquals(ThemePresets.COLUMNS, app.settings.portraitColumns)

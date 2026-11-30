@@ -244,14 +244,14 @@ class WidgetPickerView(
                 addView(stage, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(104)))
                 addView(TextView(context).apply {
                     text = o.name
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.BODY)
                     typeface = Fonts.sans(550)
                     setTextColor(palette.textPrimary)
                     setPadding(dp(6), dp(4), dp(6), 0)
                 })
                 addView(TextView(context).apply {
                     text = note
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.LABEL)
                     setTextColor(palette.textSecondary)
                     setPadding(dp(6), dp(2), dp(6), 0)
                 })
@@ -288,14 +288,14 @@ class WidgetPickerView(
             addView(TextView(context).apply {
                 text = name
                 maxLines = 2
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.BODY)
                 typeface = Fonts.sans(550)
                 setTextColor(palette.textPrimary)
                 setPadding(dp(6), dp(4), dp(6), 0)
             })
             addView(TextView(context).apply {
                 text = context.getString(R.string.widget_size, sx, sy)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.LABEL)
                 setTextColor(palette.textSecondary)
                 setPadding(dp(6), dp(2), dp(6), 0)
             })

@@ -13,7 +13,7 @@ import io.github.potato573.aura.util.dp
 
 /** Round sample of one themed-icon colour set, with a ring when selected. */
 @SuppressLint("ViewConstructor")
-class TintChip(context: Context, private val id: String, private val accent: IconTheme.Tint, private val palette: Palette, private var customColor: Int = 0xFF3D6BE0.toInt()) : View(context) {
+class TintChip(context: Context, private val id: String, private val accent: IconTheme.Tint, private val palette: Palette, private var customColor: Int = io.github.potato573.aura.data.Settings.DEFAULT_ICON_CUSTOM) : View(context) {
 
     fun setCustom(color: Int) {
         customColor = color

@@ -130,7 +130,7 @@ class HomeView(context: Context) : LinearLayout(context) {
         icon?.setTint(sub)
         searchText.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null)
 
-        prompt.background = roundRect(palette.surfaceRaised, dp(22f), palette.glassStroke, dp(1))
+        prompt.background = roundRect(palette.surfaceRaised, dp(Radius.CARD_F), palette.glassStroke, dp(1))
         prompt.elevation = dp(4f)
         promptText.setTextColor(palette.textPrimary)
         promptAction.setTextColor(palette.accentOnSurface)

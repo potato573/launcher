@@ -108,7 +108,7 @@ class MusicPickerView(
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
                     typeface = Fonts.sans(600)
                     setTextColor(palette.accentOnSurface)
-                    background = roundRect(palette.field, dp(22f))
+                    background = roundRect(palette.field, dp(Radius.CARD_F))
                     isClickable = true
                     setOnClickListener { dismiss(); onEdit.invoke() }
                 }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44)).apply {

@@ -44,3 +44,4 @@ Hard-to-grant permissions (restricted settings, special access, battery, overlay
 ## Ready-made themes
 - `AuraApp.applyThemeSettings` changes only the look (light mode, accent). Grid, clock and icon sizes come from `applyCompactSetup`, and the home layout from `applyStarterLayout`; the theme screen offers both as separate switches and its confirmation lists exactly what will change.
 - Setup code must write portrait values with `Settings.setPortraitGrid` / `setPortraitIconScale`, never `homeColumns`/`homeRows`/`iconScale` (those follow the current orientation).
+- Radii use `Radius` (CONTROL 16, CARD 24, SHEET 28) and view text sizes use `TypeScale`; do not add new sizes next to them. Floating menus use `Palette.menuFill`.

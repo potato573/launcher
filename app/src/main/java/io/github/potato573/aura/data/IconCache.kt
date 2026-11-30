@@ -44,10 +44,10 @@ class IconCache(context: Context, private val worker: Handler, private val custo
         val themed: Boolean = false,
         /** Games are drawn exactly as their developer made them. */
         val keepGames: Boolean = true,
-        val customColor: Int = 0xFF3D6BE0.toInt(),
+        val customColor: Int = Settings.DEFAULT_ICON_CUSTOM,
         /** Colour set id from [IconTheme]; [accentTint] is used for [IconTheme.ACCENT]. */
         val tint: String = IconTheme.ACCENT,
-        val accentTint: IconTheme.Tint = IconTheme.fromAccent(0xFF3D6BE0.toInt(), false),
+        val accentTint: IconTheme.Tint = IconTheme.fromAccent(Settings.DEFAULT_ICON_CUSTOM, false),
     ) {
         fun tintFor(key: String): IconTheme.Tint = when (tint) {
             IconTheme.ACCENT -> accentTint

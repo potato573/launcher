@@ -40,7 +40,7 @@ class Snackbar private constructor(context: Context, palette: Palette) : LinearL
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = roundRect(palette.surfaceRaised, dp(18f), palette.divider, dp(1))
+        background = roundRect(palette.surfaceRaised, dp(Radius.CONTROL_F), palette.divider, dp(1))
         elevation = dp(8f)
         setPadding(dp(18), dp(6), dp(12), dp(6))
         minimumHeight = dp(52)

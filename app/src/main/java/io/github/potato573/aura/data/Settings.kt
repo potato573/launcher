@@ -296,7 +296,7 @@ class Settings(context: Context) {
         set(value) = sp.edit().putBoolean(K_KEEP_GAME_ICONS, value).apply()
 
     var iconCustomColor: Int
-        get() = sp.getInt(K_ICON_CUSTOM, 0xFF3D6BE0.toInt())
+        get() = sp.getInt(K_ICON_CUSTOM, DEFAULT_ICON_CUSTOM)
         set(value) = sp.edit().putInt(K_ICON_CUSTOM, value or (0xFF shl 24)).apply()
 
     var themedIcons: Boolean
@@ -598,6 +598,9 @@ class Settings(context: Context) {
         const val MAX_COLUMNS = 8
         const val MIN_ROWS = 3
         const val MAX_ROWS = 6
+        /** The colour of the "custom" icon theme until the person picks one. */
+        val DEFAULT_ICON_CUSTOM: Int = 0xFF3D6BE0.toInt()
+
         const val MIN_ICON_SCALE = 80
         const val MAX_ICON_SCALE = 120
         const val MIN_TRANSPARENCY = 10

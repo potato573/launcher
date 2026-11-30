@@ -42,7 +42,7 @@ class PopupMenuView(context: Context, private val palette: Palette) : FrameLayou
      */
     private fun cardFill(): Int {
         val a = (palette.opacity * 1.6f).coerceIn(0f, 0.92f)
-        return Palette.withAlpha(if (palette.isDark) 0xFF1E2025.toInt() else 0xFF2A2D33.toInt(), a)
+        return Palette.withAlpha(palette.menuFill, a)
     }
 
     private val card = LinearLayout(context).apply {

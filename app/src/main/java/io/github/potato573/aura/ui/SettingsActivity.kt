@@ -260,7 +260,7 @@ class SettingsActivity : Activity() {
         fun paint() {
             swatch.background = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                cornerRadius = dp(18).toFloat()
+                cornerRadius = dp(Radius.CONTROL).toFloat()
                 setColor(current())
             }
         }

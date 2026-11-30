@@ -202,7 +202,7 @@ class CellLayout(context: Context) : ViewGroup(context) {
             val inset = dp(6f)
             dropRect.set(l + inset, t + inset, l + cellWidth - inset, t + cellHeight - inset)
         }
-        val r = dp(18f)
+        val r = dp(Radius.CONTROL_F)
         canvas.drawRoundRect(dropRect, r, r, dropPaint)
     }
 

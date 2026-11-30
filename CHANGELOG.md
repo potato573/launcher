@@ -1,6 +1,24 @@
 # Changelog
 
-## 0.33.0-dev (in progress; not yet verified by a build or on a device)
+## 0.33.1-dev (design values merged; CI and device check pending)
+
+### Changed (visible, please check on a device in light and dark)
+- Text sizes: 13.5 sp is now 14 sp (`TypeScale.BODY`) and 12.5 sp is now 13 sp (`TypeScale.LABEL`) in Settings rows and labels, the drawer, the widget picker and the theme preview. The music card is drawn on a canvas with its own dp-based sizes and is not changed.
+- Corner radii: 18 dp is now 16 dp (`Radius.CONTROL`: chips, rows, fields, toggles, snackbar, drop highlight), 22 dp is now 24 dp (`Radius.CARD`: panels, prompts, previews, widget frame) and 26 dp is now 28 dp (`Radius.SHEET`: sheets, large dialogs, pill buttons; a drawable clamps a radius above half the height, so pill buttons look the same).
+
+### Changed (no visual change)
+- The default colour of the "custom" icon theme (`3D6BE0`) lived in four places; it is now `Settings.DEFAULT_ICON_CUSTOM`.
+- Floating menus use `Palette.menuFill` (the always-dark card, `1E2025` in dark and `2A2D33` in light mode).
+- `WallpaperSetActivity` starts from `DesignTokens.ACCENT_DEFAULT`; the real accent replaces it in `onCreate`, so nothing changes on screen.
+
+### Deliberately not merged
+- Spacing (6, 10, 14, 18 dp): used in well over a hundred places; merging would change density everywhere.
+- Other blues: `3B82F6` is the "ocean" icon preset (data) and the Settings category colour, `1F8BFF` is the curated "Ocean" accent.
+- The menu card is not a duplicate of the `Palette` dark ramp: it is dark in light mode too, with white text.
+- `FolderSizeSheet` dark fill (`1E1F22`): one use, always dark.
+- Alpha variants of white and black (they are levels, not duplicates).
+
+## 0.33.0 (CI green; tested on a device by the owner)
 
 ### Backup
 - Backup format version 2 stores the portrait and landscape homes separately (`layouts.portrait`, `layouts.landscape`). Version 1 files still import; their single layout goes to portrait and the existing landscape home is left untouched.
@@ -30,6 +48,10 @@
 ### Added
 - Tests: backup v1/v2 codec, restore planning (missing apps, stale widgets, per-orientation reflow), bounded file reading, design tokens, theme setup in portrait and landscape.
 - `docs/AURA-design-token-plan.md`, `docs/AURA-0.33.0-verification.md`, backup/token/theme rules in `RULES.md`.
+
+### Verified
+- CI: unit and Robolectric tests, lint and the debug/release builds pass.
+- On a device (reported by the owner): backup and restore of portrait and landscape; rejection of text, empty, truncated and oversized files; restore of a 0.26.4 (version 1) backup, leaving the landscape home unchanged; the theme switches (look only / compact setup / fill home, and applying while sideways); an app uninstalled after the backup is left out on restore.
 
 ### Known limitations
 - Release builds are still signed with the debug key.

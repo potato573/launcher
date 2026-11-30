@@ -29,7 +29,7 @@ Jumlah literal hex terbanyak per file (di luar `Palette.kt`): `IconTheme.kt` 55,
 | Warna bahaya | `0xFFE5484D` di `WidgetEditView` dan badge `IconView` | `danger` |
 | Gradien picker biru | `0xFF2563EB → 0xFF60A5FA → 0xFF3B4FD8` diulang di 5 tempat: `FolderPickerView` ×2, `SettingsActivity`, `WidgetPickerView`, `MusicPickerView` | satu `pickerGradient` |
 | Biru hampir kembar | `3B82F6` (IconTheme, ikon Settings, `WallpaperSetActivity`), `3D6BE0` (default ikon kustom, 3 tempat), `5468FF` (default `Palette`; salinan di `CalendarView` dan `ClockView`), `1F8BFF` (aksen "Ocean") | satu `accentDefault`; `ClockView` dan `CalendarView` ambil dari `Palette.ACCENTS[0]` |
-| Abu gelap hampir kembar | `Palette`: `0E0F12`, `1B1C20`, `24262B`, `26282E`; `PopupMenuView` punya sendiri: `1E2025`, `2A2D33` | satu ramp gelap; `PopupMenuView` ikut `Palette` |
+| Abu gelap menu | `PopupMenuView`: `1E2025` (mode gelap) dan `2A2D33` (mode terang) | **koreksi:** ini bukan duplikat. Kartu menu selalu gelap dengan teks putih, jadi tidak boleh memakai ramp `Palette`. Dijadikan `Palette.menuFill` dengan nilai yang sama |
 | Aksen preset tema | `ThemePreset`: `2F7DE1`, `4C9A4A`, `E08A2E`, `D9A800` vs `ACCENTS` | biarkan; ini data tema, pindah ke `ThemeDefinition` di Fase 2 |
 
 Catatan: 116 literal ber-pola `0xFF……` di `ui/` (hitungan awal) sebagian besar masuk kelompok di atas.
@@ -85,7 +85,7 @@ Ukuran jam (58/86/88) tetap milik `ClockView`, bukan skala umum.
 
 ### Risiko
 - Penyatuan nilai hampir-kembar mengubah tampilan; perlu keputusan visual, bukan penggantian otomatis.
-- (Selesai di 0.33.0-dev) `applyThemeSettings` kini hanya mengubah tampilan; grid, ikon, dan jam pindah ke `applyCompactSetup`.
+- (Selesai di 0.33.0) `applyThemeSettings` kini hanya mengubah tampilan; grid, ikon, dan jam pindah ke `applyCompactSetup`.
 - `LauncherActivity.kt` (2198 baris) memuat banyak warna dan ukuran; migrasi di sana sebaiknya setelah file itu dipecah atau dengan diff kecil.
 
 ## 8. Yang belum dikerjakan / belum diverifikasi
@@ -94,3 +94,24 @@ Ukuran jam (58/86/88) tetap milik `ClockView`, bukan skala umum.
 - Kontras warna belum dihitung (WCAG).
 - Preset `Spring` yang dipakai tiap layar belum diinventaris.
 - Angka usulan (skala sp, radius, spasi) adalah **usulan awal**, belum diuji secara visual.
+
+
+## 9. Hasil Fase 1 langkah 3 (0.33.1-dev)
+
+Dikerjakan dari pembacaan kode, bukan dari tebakan. Hasilnya berbeda dari usulan awal di bagian 7:
+
+| Item | Keputusan | Alasan |
+|---|---|---|
+| Teks 13.5 sp | menjadi 14 sp (`TypeScale.BODY`) | pembulatan ke atas menjaga keterbacaan |
+| Teks 12.5 sp | menjadi 13 sp (`TypeScale.LABEL`) | sama |
+| Radius 18 dp | menjadi 16 dp (`Radius.CONTROL`) | kontrol, chip, baris, snackbar |
+| Radius 22 dp | menjadi 24 dp (`Radius.CARD`) | panel, prompt, pratinjau, bingkai widget |
+| Radius 26 dp | menjadi 28 dp (`Radius.SHEET`) | sheet, dialog besar, tombol pil |
+| Biru `3D6BE0` (4 tempat) | satu konstanta `Settings.DEFAULT_ICON_CUSTOM` | nilai sama, tampilan tidak berubah |
+| Biru awal `WallpaperSetActivity` | `DesignTokens.ACCENT_DEFAULT` | ditimpa di `onCreate`, tidak pernah terlihat |
+| Abu menu | `Palette.menuFill` | nilai sama; bukan duplikat dari ramp `Palette` |
+| Spasi | tidak digabung | terlalu luas; mengubah kepadatan di mana-mana |
+| `MusicView` | tidak diubah | digambar di canvas dengan ukuran dp sendiri |
+| Biru `3B82F6`, `1F8BFF` | tidak diubah | data preset ikon, warna kategori, aksen terkurasi |
+
+Cek visual yang diperlukan: Pengaturan, Drawer, Widget picker dan editor, sheet ukuran folder, prompt di beranda, snackbar, layar wallpaper, dan pratinjau tema, di mode terang dan gelap.

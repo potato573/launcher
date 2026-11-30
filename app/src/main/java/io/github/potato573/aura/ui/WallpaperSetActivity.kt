@@ -48,7 +48,7 @@ class WallpaperSetActivity : Activity() {
     private lateinit var pickOther: TextView
     private val chips = ArrayList<TextView>()
     private val decoder = Executors.newSingleThreadExecutor()
-    private var accent = 0xFF3B82F6.toInt()
+    private var accent = DesignTokens.ACCENT_DEFAULT
 
     /** The phone's portrait shape, whichever way it is held right now (the saved wallpaper is always this shape). */
     private val portraitW get() = minOf(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels)
@@ -114,7 +114,7 @@ class WallpaperSetActivity : Activity() {
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             gravity = Gravity.CENTER
-            background = roundBg(0x66000000, dp(22f))
+            background = roundBg(0x66000000, dp(Radius.CARD_F))
             contentDescription = getString(android.R.string.cancel)
             setOnClickListener { if (!busy) finish() }
         }
@@ -250,8 +250,8 @@ class WallpaperSetActivity : Activity() {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         typeface = Fonts.sans(650)
         setTextColor(Color.WHITE)
-        background = if (primary) roundBg(accent, dp(26f)) else GradientDrawable().apply {
-            setColor(0x33FFFFFF); cornerRadius = dp(26f); setStroke(dp(1), 0x66FFFFFF)
+        background = if (primary) roundBg(accent, dp(Radius.SHEET_F)) else GradientDrawable().apply {
+            setColor(0x33FFFFFF); cornerRadius = dp(Radius.SHEET_F); setStroke(dp(1), 0x66FFFFFF)
         }
         isClickable = true
         setOnClickListener { onClick() }

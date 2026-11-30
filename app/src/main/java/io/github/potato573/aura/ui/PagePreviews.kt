@@ -36,7 +36,7 @@ class DrawerPreview(context: Context, private val palette: Palette) : LinearLayo
 
     init {
         orientation = VERTICAL
-        background = roundRect(palette.surface, dp(22f), palette.glassStroke, dp(1))
+        background = roundRect(palette.surface, dp(Radius.CARD_F), palette.glassStroke, dp(1))
         setPadding(dp(10), dp(14), dp(10), dp(10))
         addView(grid, LayoutParams(LayoutParams.MATCH_PARENT, dp(236)))
         addView(TextView(context).apply {
@@ -46,7 +46,7 @@ class DrawerPreview(context: Context, private val palette: Palette) : LinearLayo
             typeface = Fonts.sans(450)
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14), 0, dp(14), 0)
-            background = roundRect(palette.field, dp(18f))
+            background = roundRect(palette.field, dp(Radius.CONTROL_F))
         }, LayoutParams(LayoutParams.MATCH_PARENT, dp(36)).apply { topMargin = dp(8) })
         grid.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or, _ -> if (r - l != or - ol) { populate(); requestIcons() } }
     }
@@ -114,7 +114,7 @@ class GlassPreview(context: Context, private val palette: Palette) : FrameLayout
     init {
         clipToOutline = true
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(palette.accent, Palette.blend(palette.accent, Color.BLACK, 0.55f))).apply {
-            cornerRadius = dp(22f)
+            cornerRadius = dp(Radius.CARD_F)
         }
         addView(backdrop, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         val colors = intArrayOf(0xFFFFFFFF.toInt(), 0xFF111111.toInt(), 0xFFFF7A59.toInt(), 0xFF3DDC97.toInt())

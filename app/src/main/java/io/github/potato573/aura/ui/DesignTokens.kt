@@ -25,11 +25,20 @@ object DesignTokens {
     fun pickerGradient(): IntArray = intArrayOf(0xFF2563EB.toInt(), 0xFF60A5FA.toInt(), 0xFF3B4FD8.toInt())
 }
 
-/** Corner radii in dp (proposed; not applied yet). */
+/**
+ * Corner radii in dp. CONTROL: chips, rows, fields, toggles, snackbar. CARD: panels, prompts,
+ * previews. SHEET: sheets, large dialogs and pill-shaped buttons (a radius above half the
+ * height is clamped by the drawable, so a button looks the same).
+ */
 object Radius {
     const val CONTROL = 16
     const val CARD = 24
     const val SHEET = 28
+
+    // The same values as Float, for drawing code that takes dp as a Float.
+    const val CONTROL_F = 16f
+    const val CARD_F = 24f
+    const val SHEET_F = 28f
 }
 
 /** Spacing steps in dp (proposed; not applied yet). */
@@ -45,7 +54,7 @@ object Spacing {
     const val HUGE = 32
 }
 
-/** Text sizes in sp (proposed; not applied yet). The clock keeps its own sizes. */
+/** Text sizes in sp for the widgets and screens that use views. The clock keeps its own sizes. */
 object TypeScale {
     const val CAPTION = 12f
     const val LABEL = 13f

@@ -408,7 +408,7 @@ class IconEditActivity : Activity() {
         for (i in 0 until chips.childCount) {
             val c = chips.getChildAt(i) as TextView
             val on = c.tag == p.packageName
-            c.background = roundRect(if (on) palette.accent else palette.surfaceRaised, dp(18f), if (on) 0 else palette.glassStroke, if (on) 0 else dp(1))
+            c.background = roundRect(if (on) palette.accent else palette.surfaceRaised, dp(Radius.CONTROL_F), if (on) 0 else palette.glassStroke, if (on) 0 else dp(1))
             c.setTextColor(if (on) Color.WHITE else palette.textPrimary)
         }
         worker.post {

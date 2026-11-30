@@ -146,7 +146,7 @@ class PreviewPhone(context: Context, private val palette: Palette) : FrameLayout
             }
         }
         return GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(top, bottom)).apply {
-            cornerRadius = dp(22f)
+            cornerRadius = dp(Radius.CARD_F)
         }
     }
 
@@ -307,7 +307,7 @@ class PreviewPhone(context: Context, private val palette: Palette) : FrameLayout
         fun hint(context: Context, palette: Palette, text: CharSequence) = TextView(context).apply {
             this.text = text
             setTextColor(palette.textSecondary)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, TypeScale.LABEL)
             gravity = Gravity.CENTER
             setPadding(0, dp(6), 0, 0)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO

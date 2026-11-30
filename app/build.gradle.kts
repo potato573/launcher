@@ -11,8 +11,8 @@ android {
         applicationId = "io.github.potato573.aura"
         minSdk = 26
         targetSdk = 35
-        versionCode = 126
-        versionName = "0.33.0-dev"
+        versionCode = 127
+        versionName = "0.33.1-dev"
         resourceConfigurations += listOf("en", "in")
     }
 

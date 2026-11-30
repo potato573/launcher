@@ -111,7 +111,7 @@ class ThemeTemplateActivity : Activity() {
             contentDescription = getString(preset.name)
             clipToOutline = true
             outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(22f))
+                override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(Radius.CARD_F))
             }
             setOnClickListener { confirm(preset) }
         }

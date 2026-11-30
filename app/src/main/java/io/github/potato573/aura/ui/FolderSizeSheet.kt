@@ -57,7 +57,7 @@ class FolderSizeSheet(
         sheet = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             isClickable = true
-            background = roundRect(0xFF1E1F22.toInt(), dp(26f)).also { }
+            background = roundRect(0xFF1E1F22.toInt(), dp(Radius.SHEET_F)).also { }
             setPadding(dp(16), dp(10), dp(16), bottomInset + dp(20))
         }
         // Grab handle.
@@ -165,7 +165,7 @@ class FolderSizeSheet(
         override fun onDraw(c: Canvas) {
             box.set(0f, 0f, width.toFloat(), height.toFloat())
             back.shader = LinearGradient(0f, 0f, width.toFloat(), height.toFloat(), intArrayOf(0xFFB06CFF.toInt(), 0xFF5B4CE0.toInt(), 0xFF1F4FB5.toInt()), null, Shader.TileMode.CLAMP)
-            c.drawRoundRect(box, dp(22f), dp(22f), back)
+            c.drawRoundRect(box, dp(Radius.CARD_F), dp(Radius.CARD_F), back)
             val side = dp(176f) * morph.coerceAtLeast(0.2f) * (if (morph < 0.99f) 0.62f else 1f)
             rect.set(width / 2f - side / 2f, height / 2f - side / 2f, width / 2f + side / 2f, height / 2f + side / 2f)
             if (chosen == FolderSize.REGULAR) {
