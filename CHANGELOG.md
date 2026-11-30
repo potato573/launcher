@@ -16,6 +16,9 @@
 - Ready-made themes: the look (light mode, accent) is separate from the compact setup (4 × 6 portrait grid, smallest clock and icons) and from filling the home. The theme screen has a switch for each and the confirmation names what will change. Defaults keep the previous behaviour.
 - Repeated colour literals (ink on wallpaper, danger red, default accent, picker gradient) replaced by `DesignTokens` with identical values; no visual change intended.
 
+### Tests fixed
+- `BadgesTest.iconThemeIdsResolve` and `LauncherSmokeTest.holdingTheClockPicksAnotherStyle` were already out of date in 0.32.1 (the custom icon theme has no preset; the clock picker has 18 styles, not 10). They now follow the code.
+
 ### CI
 - Gradle steps retry only when a dependency download fails (rate limit, timeout); a compile error or failing test fails at once.
 

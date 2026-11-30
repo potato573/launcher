@@ -17,7 +17,9 @@ class BadgesTest {
     @Test fun iconThemeIdsResolve() {
         assertEquals(IconTheme.ACCENT, IconTheme.of("nonsense"))
         assertEquals("sea", IconTheme.of("sea"))
-        for (id in IconTheme.IDS.drop(2)) assertNotNull(IconTheme.preset(id))
+        // Every id after ACCENT and MULTI is a preset except CUSTOM, which has no fixed tint.
+        for (id in IconTheme.IDS.drop(2).filter { it != IconTheme.CUSTOM }) assertNotNull(IconTheme.preset(id))
+        assertEquals(null, IconTheme.preset(IconTheme.CUSTOM))
         // Same app always gets the same colours.
         assertEquals(IconTheme.multiFor("com.whatsapp").id, IconTheme.multiFor("com.whatsapp").id)
     }

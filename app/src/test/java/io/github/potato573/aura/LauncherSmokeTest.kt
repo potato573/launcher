@@ -172,7 +172,7 @@ class LauncherSmokeTest {
         settle()
         val picker = findFirst(decor) { it is io.github.potato573.aura.ui.ClockPickerView }
             as io.github.potato573.aura.ui.ClockPickerView
-        assertEquals(10, picker.cards.size)
+        assertEquals(io.github.potato573.aura.model.ClockStyle.entries.size, picker.cards.size)
         picker.cards[6].performClick()
         settle()
         assertEquals(io.github.potato573.aura.model.ClockStyle.PIXEL, AuraApp.of(activity).settings.clockStyle)
